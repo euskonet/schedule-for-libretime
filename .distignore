@@ -1,0 +1,8 @@
+/.git
+/.github
+/.wordpress-org
+.gitignore
+.gitattributes
+.distignore
+.phpcs.xml.dist
+README.md

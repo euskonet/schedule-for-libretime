@@ -29,7 +29,7 @@ class SFLT_Client {
 			'cache_minutes' => 10,
 			'station_name'  => '',     // Empty = name from LibreTime.
 			'stream_url'    => '',     // Empty = first stream announced by LibreTime.
-			'hidden_shows'  => array(),// Exact show names to hide.
+			'hidden_shows'  => array(), // Exact show names to hide.
 			'hide_patterns' => '',     // One wildcard pattern per line, e.g. "Musica*".
 			'accent'        => '',
 			'jsonld'        => 1,
@@ -62,7 +62,7 @@ class SFLT_Client {
 			try {
 				return new DateTimeZone( $tz );
 			} catch ( Exception $e ) {
-				// Fall through to the site timezone.
+				return wp_timezone(); // Unknown name: use the site timezone.
 			}
 		}
 		return wp_timezone();
@@ -78,14 +78,22 @@ class SFLT_Client {
 	public static function discover( $input ) {
 		$input = trim( (string) $input );
 		if ( '' === $input ) {
-			return array( 'url' => '', 'ok' => false, 'metadata' => null );
+			return array(
+				'url'      => '',
+				'ok'       => false,
+				'metadata' => null,
+			);
 		}
 		if ( ! preg_match( '#^https?://#i', $input ) ) {
 			$input = 'https://' . ltrim( $input, '/' );
 		}
 		$parts = wp_parse_url( $input );
 		if ( empty( $parts['host'] ) ) {
-			return array( 'url' => '', 'ok' => false, 'metadata' => null );
+			return array(
+				'url'      => '',
+				'ok'       => false,
+				'metadata' => null,
+			);
 		}
 		$path = isset( $parts['path'] ) ? preg_replace( '#/(api|login|embed|index\.php)(/.*)?$#i', '', $parts['path'] ) : '';
 		$tail = $parts['host'] . ( isset( $parts['port'] ) ? ':' . $parts['port'] : '' ) . untrailingslashit( $path );
@@ -93,18 +101,36 @@ class SFLT_Client {
 		$schemes = 'http' === strtolower( $parts['scheme'] ) ? array( 'http', 'https' ) : array( 'https', 'http' );
 		foreach ( $schemes as $scheme ) {
 			$base = $scheme . '://' . $tail;
-			$res  = wp_remote_get( $base . '/api/station-metadata', array( 'timeout' => 6, 'redirection' => 2 ) );
+			$res  = wp_remote_get(
+				$base . '/api/station-metadata',
+				array(
+					'timeout'     => 6,
+					'redirection' => 2,
+				)
+			);
 			if ( is_wp_error( $res ) ) {
 				continue;
 			}
 			$data = json_decode( wp_remote_retrieve_body( $res ), true );
 			if ( 200 === (int) wp_remote_retrieve_response_code( $res ) && is_array( $data ) ) {
-				return array( 'url' => $base, 'ok' => true, 'metadata' => $data );
+				return array(
+					'url'      => $base,
+					'ok'       => true,
+					'metadata' => $data,
+				);
 			}
 			// The server answered, so the scheme is right even if metadata is not public.
-			return array( 'url' => $base, 'ok' => false, 'metadata' => null );
+			return array(
+				'url'      => $base,
+				'ok'       => false,
+				'metadata' => null,
+			);
 		}
-		return array( 'url' => $schemes[0] . '://' . $tail, 'ok' => false, 'metadata' => null );
+		return array(
+			'url'      => $schemes[0] . '://' . $tail,
+			'ok'       => false,
+			'metadata' => null,
+		);
 	}
 
 	/**
@@ -122,7 +148,7 @@ class SFLT_Client {
 			'locale'      => '',
 			'streams'     => array(),
 		);
-		$s = self::settings();
+		$s     = self::settings();
 		if ( 'api' !== $s['source'] || ! $s['station_url'] ) {
 			return $empty;
 		}
@@ -172,25 +198,31 @@ class SFLT_Client {
 			return 'yes' === $cached;
 		}
 		$real = true;
-		$res  = wp_remote_get( $url, array( 'timeout' => 6, 'limit_response_size' => 512 * 1024 ) );
+		$res  = wp_remote_get(
+			$url,
+			array(
+				'timeout'             => 6,
+				'limit_response_size' => 512 * 1024,
+			)
+		);
 		if ( is_wp_error( $res ) || 200 !== (int) wp_remote_retrieve_response_code( $res ) ) {
 			$real = false;
 		} elseif ( function_exists( 'imagecreatefromstring' ) ) {
 			$img = @imagecreatefromstring( wp_remote_retrieve_body( $res ) ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
 			if ( $img ) {
-				$real = false;
-				$w    = imagesx( $img );
-				$h    = imagesy( $img );
-				$step = max( 1, (int) floor( min( $w, $h ) / 24 ) );
-				for ( $x = 0; $x < $w && ! $real; $x += $step ) {
-					for ( $y = 0; $y < $h; $y += $step ) {
+				$real   = false;
+				$w      = imagesx( $img );
+				$h      = imagesy( $img );
+				$step_x = max( 1, (int) floor( $w / 24 ) );
+				$step_y = max( 1, (int) floor( $h / 24 ) );
+				for ( $x = 0; $x < $w && ! $real; $x += $step_x ) {
+					for ( $y = 0; $y < $h; $y += $step_y ) {
 						if ( ( ( imagecolorat( $img, $x, $y ) >> 24 ) & 0x7F ) < 127 ) {
 							$real = true; // Found a pixel that is not fully transparent.
 							break;
 						}
 					}
 				}
-				imagedestroy( $img );
 			}
 		}
 		set_transient( $key, $real ? 'yes' : 'no', 12 * HOUR_IN_SECONDS );
@@ -405,7 +437,7 @@ class SFLT_Client {
 					if ( $track['title'] && 0 === strcasecmp( $track['artist'], $show_name ) ) {
 						$result['track']['text'] = $track['title'];
 					} elseif ( 0 === stripos( $track['text'], $show_name ) ) {
-						$rest = trim( preg_replace( '/^[\s\-–—:|·]+/u', '', substr( $track['text'], strlen( $show_name ) ) ) );
+						$rest                    = trim( preg_replace( '/^[\s\-–—:|·]+/u', '', substr( $track['text'], strlen( $show_name ) ) ) );
 						$result['track']['text'] = '' !== $rest ? $rest : $track['text'];
 					}
 					if ( 0 === strcasecmp( $result['track']['text'], $show_name ) ) {
@@ -616,8 +648,8 @@ class SFLT_Client {
 			return $out;
 		}
 
-		// v2: { shows: { current: {...}, next: [...] }, tracks: { current: {...} } }.
-		// v1: { currentShow: [{...}], nextShow: [{...}], current: {...} }.
+		// live-info-v2 nests the shows under "shows" and the songs under "tracks";
+		// the older live-info has "currentShow" / "nextShow" lists and the song in "current".
 		$current_show = null;
 		$next_show    = null;
 		if ( isset( $data['shows'] ) && is_array( $data['shows'] ) ) {
@@ -627,7 +659,10 @@ class SFLT_Client {
 			$current_show = isset( $data['currentShow'] ) ? $data['currentShow'] : null;
 			$next_show    = isset( $data['nextShow'] ) ? $data['nextShow'] : null;
 		}
-		foreach ( array( 'show' => $current_show, 'next' => $next_show ) as $slot => $node ) {
+		foreach ( array(
+			'show' => $current_show,
+			'next' => $next_show,
+		) as $slot => $node ) {
 			if ( is_array( $node ) && ! self::looks_like_show( $node ) ) {
 				$node = reset( $node ); // A list: take the first one.
 			}

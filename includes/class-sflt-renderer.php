@@ -48,13 +48,13 @@ class SFLT_Renderer {
 	 */
 	public static function now_defaults() {
 		return array(
-			'show_track' => 1,
-			'show_next'  => 1,
+			'show_track'  => 1,
+			'show_next'   => 1,
 			'show_image'  => 0,
 			'show_player' => 1,
 			'refresh'     => 60,
-			'label'      => '',
-			'class'      => '',
+			'label'       => '',
+			'class'       => '',
 		);
 	}
 
@@ -134,11 +134,11 @@ class SFLT_Renderer {
 	/**
 	 * Sanitize a space separated class list.
 	 *
-	 * @param string $list Classes.
+	 * @param string $classes Classes.
 	 * @return string
 	 */
-	private static function class_list( $list ) {
-		return implode( ' ', array_filter( array_map( 'sanitize_html_class', preg_split( '/\s+/', (string) $list ) ) ) );
+	private static function class_list( $classes ) {
+		return implode( ' ', array_filter( array_map( 'sanitize_html_class', preg_split( '/\s+/', (string) $classes ) ) ) );
 	}
 
 	/**
@@ -299,7 +299,7 @@ class SFLT_Renderer {
 		$time_format = get_option( 'time_format', 'H:i' );
 		$live        = $item['start'] <= $now && $now < $item['end'];
 
-		$html  = '<li class="sflt-item' . ( $live ? ' is-live' : '' ) . '" data-start="' . (int) $item['start'] . '" data-end="' . (int) $item['end'] . '">';
+		$html = '<li class="sflt-item' . ( $live ? ' is-live' : '' ) . '" data-start="' . (int) $item['start'] . '" data-end="' . (int) $item['end'] . '">';
 		if ( $opts['show_images'] && $item['image'] ) {
 			$html .= '<img class="sflt-image" src="' . esc_url( $item['image'] ) . '" alt="" loading="lazy" decoding="async" width="56" height="56">';
 		}
@@ -400,7 +400,7 @@ class SFLT_Renderer {
 			'sflt-image'    => $show_image ? '1' : '0',
 		);
 
-		$html  = '<div' . self::open_attrs( $classes, $wrapper, $attrs ) . ' aria-live="polite">';
+		$html = '<div' . self::open_attrs( $classes, $wrapper, $attrs ) . ' aria-live="polite">';
 		if ( $stream ) {
 			$html .= '<button type="button" class="sflt-play" data-sflt-stream="' . esc_url( $stream ) . '"'
 				. ' data-label-play="' . esc_attr__( 'Listen live', 'schedule-for-libretime' ) . '"'
@@ -460,7 +460,7 @@ class SFLT_Renderer {
 		if ( $logo ) {
 			$service['logo'] = $logo;
 		}
-		$graph   = array();
+		$graph = array();
 		foreach ( array_slice( self::$rendered, 0, 50 ) as $item ) {
 			$event = array(
 				'@type'       => 'BroadcastEvent',

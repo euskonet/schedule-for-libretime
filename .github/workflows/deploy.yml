@@ -1,0 +1,21 @@
+name: Deploy to WordPress.org
+
+# Publish a GitHub release whose tag matches "Stable tag" in readme.txt (e.g. 1.0.1)
+# and this workflow pushes it to the plugin's SVN repository on WordPress.org.
+# Needs the repository secrets SVN_USERNAME and SVN_PASSWORD (WordPress.org account).
+on:
+  release:
+    types: [ published ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Subversion
+        run: sudo apt-get update && sudo apt-get install -y subversion
+      - uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: schedule-for-libretime

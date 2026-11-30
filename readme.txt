@@ -37,6 +37,17 @@ Features:
 
 This plugin is not affiliated with or endorsed by the LibreTime project.
 
+== External services ==
+
+This plugin connects to the LibreTime server that the site administrator enters in Settings → LibreTime Schedule. LibreTime is free, self-hosted radio automation software (https://libretime.org); the server belongs to the station, not to the plugin author.
+
+* What is requested: the public LibreTime API endpoints `/api/station-metadata` (station name, logo, timezone and stream addresses), `/api/week-info` (the schedule), `/api/live-info-v2` (current show and track) and the station logo image.
+* When: from your web server, when the settings are saved and whenever the cached copy expires (every 10 minutes by default for the schedule, 30 seconds for live info, 12 hours for station data). Visitors' browsers never contact the LibreTime API directly.
+* What is sent: a normal HTTP GET request with a timezone name. The User-Agent header contains the plugin version and your site address. No personal data about visitors is sent.
+* Audio stream: when a visitor presses the play button, their browser connects to the stream address announced by LibreTime (or the one set in the settings), which receives the visitor's IP address like any audio stream.
+
+The terms and privacy policy that apply are those of the station that runs the LibreTime server.
+
 == Installation ==
 
 1. Upload the plugin and activate it.
@@ -87,6 +98,13 @@ If your site uses https and LibreTime announces an http:// stream (typical for I
 = Does it work with Airtime? =
 
 Probably: LibreTime keeps Airtime's `week-info` and `live-info` APIs. Only LibreTime is tested.
+
+== Screenshots ==
+
+1. Schedule and "On air" with play button, inheriting the theme's typography.
+2. Week layout.
+3. Settings: type the server address, everything else is detected. Untick filler shows.
+4. Block editor with live preview and options.
 
 == Changelog ==
 

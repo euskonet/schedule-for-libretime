@@ -79,6 +79,7 @@
 }
 .sflt-now-show { font-weight: 700; }
 .sflt-now-track::before { content: "· "; color: var(--sflt-muted); }
+.sflt-now-show:empty + .sflt-now-track::before { content: none; }
 .sflt-now-next { display: block; font-size: .875em; color: var(--sflt-muted); margin-top: .15em; }
 .sflt-now-next-time { font-variant-numeric: tabular-nums; }
 

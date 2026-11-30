@@ -8,7 +8,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-// phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the renderer.
+// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the renderer.
 echo SFLT_Renderer::render_schedule(
 	array(
 		'layout'           => $attributes['layout'] ?? 'list',
@@ -23,3 +23,4 @@ echo SFLT_Renderer::render_schedule(
 	),
 	get_block_wrapper_attributes()
 );
+// phpcs:enable

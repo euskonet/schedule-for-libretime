@@ -13,6 +13,8 @@
  *
  * LibreTime is a trademark of its respective owners. This plugin is not
  * affiliated with or endorsed by the LibreTime project.
+ *
+ * @package ScheduleForLibreTime
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -33,7 +35,16 @@ add_action(
 		load_plugin_textdomain( 'schedule-for-libretime', false, dirname( plugin_basename( SFLT_FILE ) ) . '/languages' );
 
 		wp_register_style( 'sflt', SFLT_URL . 'assets/sflt.css', array(), SFLT_VERSION );
-		wp_register_script( 'sflt', SFLT_URL . 'assets/sflt.js', array(), SFLT_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		wp_register_script(
+			'sflt',
+			SFLT_URL . 'assets/sflt.js',
+			array(),
+			SFLT_VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
 
 		add_shortcode( 'libretime_schedule', array( 'SFLT_Renderer', 'shortcode_schedule' ) );
 		add_shortcode( 'libretime_now', array( 'SFLT_Renderer', 'shortcode_now' ) );
