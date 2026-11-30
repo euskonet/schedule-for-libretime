@@ -65,25 +65,6 @@ Basta con escribir la dirección del servidor LibreTime (por ejemplo `radio.exam
 
 El HTML hereda la tipografía y los colores del tema. Se pueden sobrescribir estas variables CSS en `.sflt`: `--sflt-accent`, `--sflt-accent-text`, `--sflt-muted`, `--sflt-line` y `--sflt-gap`. Clases útiles: `.sflt-item.is-live`, `.sflt-day.is-today` y `.sflt-now.is-live`.
 
-## Desarrollo
-
-```bash
-composer global require wp-coding-standards/wpcs dealerdirect/phpcodesniffer-composer-installer
-phpcs   # usa .phpcs.xml.dist (estándar WordPress)
-```
-
-En cada push, GitHub Actions pasa [Plugin Check](https://wordpress.org/plugins/plugin-check/), la misma herramienta que usa el equipo de revisión de WordPress.org.
-
-Traducciones: las cadenas están en `languages/schedule-for-libretime.pot`. Una vez publicado en WordPress.org, se pueden traducir en [translate.wordpress.org](https://translate.wordpress.org).
-
-## Publicar una versión nueva
-
-1. Sube la versión en `schedule-for-libretime.php` (`Version` y `SFLT_VERSION`) y en `readme.txt` (`Stable tag` y changelog).
-2. Crea una release en GitHub con el tag igual a la versión (p. ej. `1.0.1`).
-3. El workflow `deploy.yml` la publica en el SVN de WordPress.org (necesita los secrets `SVN_USERNAME` y `SVN_PASSWORD`).
-
-Las capturas, el banner y el icono de la ficha de WordPress.org van en `.wordpress-org/`.
-
 ## Licencia
 
 [GPL-2.0-or-later](LICENSE). LibreTime es una marca de sus respectivos propietarios; este plugin no está afiliado ni respaldado por el proyecto LibreTime.
