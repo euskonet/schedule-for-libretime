@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "sflt/now-playing",
+	"title": "LibreTime On Air",
+	"category": "widgets",
+	"icon": "microphone",
+	"description": "What's on air right now on your LibreTime station, and what's next.",
+	"keywords": [ "radio", "now playing", "on air", "libretime", "en directo" ],
+	"textdomain": "schedule-for-libretime",
+	"attributes": {
+		"showTrack": { "type": "boolean", "default": true },
+		"showNext": { "type": "boolean", "default": true },
+		"showImage": { "type": "boolean", "default": false },
+		"showPlayer": { "type": "boolean", "default": true },
+		"refresh": { "type": "number", "default": 60 },
+		"label": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"spacing": { "margin": true, "padding": true },
+		"typography": { "fontSize": true },
+		"color": { "text": true, "background": true, "link": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "sflt",
+	"render": "file:./render.php"
+}
