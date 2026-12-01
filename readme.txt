@@ -1,5 +1,5 @@
 === Schedule for LibreTime ===
-Contributors: euskadigital
+Contributors: euskonet
 Tags: radio, libretime, schedule, now playing, broadcast
 Requires at least: 6.3
 Tested up to: 7.1
