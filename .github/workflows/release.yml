@@ -1,0 +1,61 @@
+name: Release
+
+# Push a version tag (e.g. 1.1.0) to publish it:
+#   1. checks that the tag matches the plugin's Version and readme.txt's Stable tag,
+#   2. creates the GitHub release with the plugin zip, using the tag message as release notes,
+#   3. deploys to WordPress.org, once the SVN_USERNAME / SVN_PASSWORD secrets exist.
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check version numbers
+        run: |
+          header=$(sed -n 's/^ \* Version: *//p' schedule-for-libretime.php)
+          constant=$(sed -n "s/^define( 'SFLT_VERSION', '\(.*\)' );/\1/p" schedule-for-libretime.php)
+          stable=$(sed -n 's/^Stable tag: *//p' readme.txt)
+          echo "tag=$VERSION header=$header constant=$constant stable=$stable"
+          [ "$header" = "$VERSION" ] && [ "$constant" = "$VERSION" ] && [ "$stable" = "$VERSION" ] \
+            || { echo "::error::Version numbers do not match the tag $VERSION"; exit 1; }
+
+      - name: Build plugin zip
+        run: git archive --format=zip --prefix=schedule-for-libretime/ -o schedule-for-libretime.zip HEAD
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$VERSION" schedule-for-libretime.zip --title "$VERSION" --notes-from-tag --verify-tag
+
+      # Until the plugin is approved on WordPress.org and the SVN secrets exist, skip instead of failing.
+      - name: Check SVN credentials
+        id: creds
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+        run: |
+          if [ -z "$SVN_USERNAME" ]; then
+            echo "::notice::SVN_USERNAME / SVN_PASSWORD are not set: skipping the WordPress.org deploy."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install Subversion
+        if: steps.creds.outputs.ready == 'true'
+        run: sudo apt-get update && sudo apt-get install -y subversion
+      - name: Deploy to WordPress.org
+        if: steps.creds.outputs.ready == 'true'
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: schedule-for-libretime
