@@ -245,6 +245,26 @@ class SFLT_Client {
 	}
 
 	/**
+	 * Does a track artist name the current show? True for "EnRedAndo" during "EnRedAndo",
+	 * "EnRedAndo (Repetición)" or "EnRedAndo - Especial", false for unrelated names.
+	 *
+	 * @param string $artist    Track artist.
+	 * @param string $show_name Show name.
+	 * @return bool
+	 */
+	private static function names_match( $artist, $show_name ) {
+		$artist = trim( (string) $artist );
+		if ( '' === $artist ) {
+			return false;
+		}
+		if ( 0 === strcasecmp( $artist, $show_name ) ) {
+			return true;
+		}
+		// The show name starts with the artist, followed by something that is not part of a word.
+		return (bool) preg_match( '/^' . preg_quote( $artist, '/' ) . '(?=[\s(\[\-–—:|·,])/iu', $show_name );
+	}
+
+	/**
 	 * Text of the "On air" badge: setting, else the translated default.
 	 *
 	 * @return string
@@ -445,7 +465,7 @@ class SFLT_Client {
 				if ( $result['track'] && $result['show'] ) {
 					$show_name = $result['show']['name'];
 					$track     = $result['track'];
-					if ( $track['title'] && 0 === strcasecmp( $track['artist'], $show_name ) ) {
+					if ( $track['title'] && self::names_match( $track['artist'], $show_name ) ) {
 						$result['track']['text'] = $track['title'];
 					} elseif ( 0 === stripos( $track['text'], $show_name ) ) {
 						$rest                    = trim( preg_replace( '/^[\s\-–—:|·]+/u', '', substr( $track['text'], strlen( $show_name ) ) ) );
