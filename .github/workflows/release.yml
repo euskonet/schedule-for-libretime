@@ -1,45 +1,75 @@
 name: Release
 
-# Push a version tag (e.g. 1.1.0) to publish it:
-#   1. checks that the tag matches the plugin's Version and readme.txt's Stable tag,
-#   2. creates the GitHub release with the plugin zip, using the tag message as release notes,
+# Runs after Plugin Check passes on main. If the plugin's version has no release yet:
+#   1. checks that Version, SFLT_VERSION and readme.txt's Stable tag agree,
+#   2. creates the tag and the GitHub release with the plugin zip
+#      (notes from .github/release-notes/<version>.md, else readme.txt's changelog),
 #   3. deploys to WordPress.org, once the SVN_USERNAME / SVN_PASSWORD secrets exist.
+# So releasing is just: bump the version, write the notes, push.
 on:
-  push:
-    tags:
-      - '[0-9]+.[0-9]+.[0-9]+'
+  workflow_run:
+    workflows: [ Plugin Check ]
+    types: [ completed ]
+    branches: [ main ]
+  workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency: release
+
 jobs:
   release:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     env:
-      VERSION: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+      SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SHA }}
 
-      - name: Check version numbers
+      - name: Read version
+        id: version
         run: |
           header=$(sed -n 's/^ \* Version: *//p' schedule-for-libretime.php)
           constant=$(sed -n "s/^define( 'SFLT_VERSION', '\(.*\)' );/\1/p" schedule-for-libretime.php)
           stable=$(sed -n 's/^Stable tag: *//p' readme.txt)
-          echo "tag=$VERSION header=$header constant=$constant stable=$stable"
-          [ "$header" = "$VERSION" ] && [ "$constant" = "$VERSION" ] && [ "$stable" = "$VERSION" ] \
-            || { echo "::error::Version numbers do not match the tag $VERSION"; exit 1; }
+          echo "header=$header constant=$constant stable=$stable"
+          [ "$header" = "$constant" ] && [ "$header" = "$stable" ] \
+            || { echo "::error::Version numbers do not match (header=$header constant=$constant stable=$stable)"; exit 1; }
+          echo "version=$header" >> "$GITHUB_OUTPUT"
+          if gh release view "$header" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::notice::Release $header already exists: nothing to do."
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
 
-      - name: Build plugin zip
-        run: git archive --format=zip --prefix=schedule-for-libretime/ -o schedule-for-libretime.zip HEAD
+      - name: Build plugin zip and notes
+        if: steps.version.outputs.new == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          git archive --format=zip --prefix=schedule-for-libretime/ -o schedule-for-libretime.zip HEAD
+          if [ -f ".github/release-notes/$VERSION.md" ]; then
+            cp ".github/release-notes/$VERSION.md" notes.md
+          else
+            awk -v v="= $VERSION =" '$0==v{on=1;next} /^= /{on=0} on' readme.txt > notes.md
+          fi
+          cat notes.md
 
       - name: Create GitHub release
+        if: steps.version.outputs.new == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release create "$VERSION" schedule-for-libretime.zip --title "$VERSION" --notes-from-tag --verify-tag
+          VERSION: ${{ steps.version.outputs.version }}
+        run: gh release create "$VERSION" schedule-for-libretime.zip --target "$SHA" --title "$VERSION" --notes-file notes.md
 
       # Until the plugin is approved on WordPress.org and the SVN secrets exist, skip instead of failing.
       - name: Check SVN credentials
         id: creds
+        if: steps.version.outputs.new == 'true'
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
         run: |
@@ -59,3 +89,4 @@ jobs:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
           SLUG: schedule-for-libretime
+          VERSION: ${{ steps.version.outputs.version }}
