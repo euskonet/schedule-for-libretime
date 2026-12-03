@@ -265,6 +265,80 @@ class SFLT_Client {
 	}
 
 	/**
+	 * Accent colour: the setting, else the theme's own accent (block themes, or classic themes
+	 * with an editor colour palette), else empty so the stylesheet default applies.
+	 *
+	 * @return array { color: string, text: string, source: 'setting'|'theme'|'' }
+	 */
+	public static function accent() {
+		$color  = sanitize_hex_color( self::settings()['accent'] );
+		$source = $color ? 'setting' : '';
+		if ( ! $color ) {
+			$color  = self::theme_accent();
+			$source = $color ? 'theme' : '';
+		}
+		return array(
+			'color'  => (string) $color,
+			'text'   => $color ? self::readable_text( $color ) : '',
+			'source' => $source,
+		);
+	}
+
+	/**
+	 * The theme's accent colour, from its palette (theme.json or editor-color-palette).
+	 *
+	 * @return string Hex colour, or '' if the theme has none.
+	 */
+	public static function theme_accent() {
+		if ( ! function_exists( 'wp_get_global_settings' ) ) {
+			return '';
+		}
+		$palette = wp_get_global_settings( array( 'color', 'palette', 'theme' ) );
+		if ( ! is_array( $palette ) || ! $palette ) {
+			return '';
+		}
+		$by_slug = array();
+		foreach ( $palette as $entry ) {
+			if ( isset( $entry['slug'], $entry['color'] ) && sanitize_hex_color( $entry['color'] ) ) {
+				$by_slug[ strtolower( $entry['slug'] ) ] = $entry['color'];
+			}
+		}
+		// Names themes commonly give their brand / accent colour, most specific first.
+		foreach ( array( 'primary', 'accent', 'accent-1', 'brand', 'theme-primary', 'secondary', 'accent-2' ) as $slug ) {
+			if ( isset( $by_slug[ $slug ] ) ) {
+				return $by_slug[ $slug ];
+			}
+		}
+		return '';
+	}
+
+	/**
+	 * Text colour for the accent background. White, as most themes do, unless the accent is so
+	 * light that white falls below a 3:1 contrast (WCAG minimum for bold text and UI parts);
+	 * then near-black.
+	 *
+	 * @param string $hex Background colour.
+	 * @return string
+	 */
+	public static function readable_text( $hex ) {
+		$hex = ltrim( (string) $hex, '#' );
+		if ( 3 === strlen( $hex ) ) {
+			$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+		}
+		if ( 6 !== strlen( $hex ) ) {
+			return '#fff';
+		}
+		$lum = 0;
+		foreach ( array( 0.2126, 0.7152, 0.0722 ) as $i => $weight ) {
+			$c    = hexdec( substr( $hex, $i * 2, 2 ) ) / 255;
+			$c    = $c <= 0.03928 ? $c / 12.92 : pow( ( $c + 0.055 ) / 1.055, 2.4 );
+			$lum += $weight * $c;
+		}
+		$with_white = 1.05 / ( $lum + 0.05 );
+		return $with_white >= 3 ? '#fff' : '#111';
+	}
+
+	/**
 	 * Text of the "On air" badge: setting, else the translated default.
 	 *
 	 * @return string

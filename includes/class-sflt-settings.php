@@ -267,8 +267,19 @@ class SFLT_Settings {
 					<tr>
 						<th scope="row"><label for="sflt-accent"><?php esc_html_e( 'Accent colour', 'schedule-for-libretime' ); ?></label></th>
 						<td>
-							<input type="text" id="sflt-accent" class="sflt-color" data-default-color="#d6213f" name="<?php echo $field( 'accent' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" value="<?php echo esc_attr( $s['accent'] ); ?>">
-							<p class="description"><?php esc_html_e( 'Used for “Today” and “On air”. Leave empty for the default. Everything else inherits your theme.', 'schedule-for-libretime' ); ?></p>
+							<?php $theme_accent = SFLT_Client::theme_accent(); ?>
+							<input type="text" id="sflt-accent" class="sflt-color" data-default-color="<?php echo esc_attr( $theme_accent ? $theme_accent : '#d6213f' ); ?>" name="<?php echo $field( 'accent' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" value="<?php echo esc_attr( $s['accent'] ); ?>">
+							<p class="description">
+								<?php esc_html_e( 'Used for “Today”, “On air” and the play button. Everything else inherits your theme.', 'schedule-for-libretime' ); ?>
+								<?php
+								if ( $theme_accent ) {
+									/* translators: %s: hex colour code. */
+									printf( esc_html__( 'Leave empty to use your theme’s accent colour (%s).', 'schedule-for-libretime' ), '<code>' . esc_html( $theme_accent ) . '</code>' );
+								} else {
+									esc_html_e( 'Your theme does not publish an accent colour, so pick one here to match it (leave empty for the plugin’s red).', 'schedule-for-libretime' );
+								}
+								?>
+							</p>
 						</td>
 					</tr>
 					<tr>

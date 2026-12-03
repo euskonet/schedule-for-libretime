@@ -107,8 +107,8 @@ class SFLT_Renderer {
 	 * @return string
 	 */
 	private static function open_attrs( $classes, $wrapper, array $data = array() ) {
-		$accent = sanitize_hex_color( SFLT_Client::settings()['accent'] );
-		$style  = $accent ? '--sflt-accent:' . $accent : '';
+		$accent = SFLT_Client::accent();
+		$style  = $accent['color'] ? '--sflt-accent:' . $accent['color'] . ';--sflt-accent-text:' . $accent['text'] : '';
 		$out    = '';
 		if ( $wrapper ) {
 			// Merge our classes and style into the block wrapper attributes.

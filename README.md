@@ -63,7 +63,7 @@ Basta con escribir la dirección del servidor LibreTime (por ejemplo `radio.exam
 
 ## Personalizar el aspecto
 
-El HTML hereda la tipografía y los colores del tema. Se pueden sobrescribir estas variables CSS en `.sflt`: `--sflt-accent`, `--sflt-accent-text`, `--sflt-muted`, `--sflt-line` y `--sflt-gap`. Clases útiles: `.sflt-item.is-live`, `.sflt-day.is-today` y `.sflt-now.is-live`.
+El HTML hereda la tipografía y los colores del tema. El color de acento sale de los ajustes o, si se deja vacío, de la paleta del tema (temas de bloques: un color llamado `primary`, `accent` o `accent-1`); el texto encima es blanco, o casi negro si el acento es muy claro. Se pueden sobrescribir estas variables CSS en `.sflt`: `--sflt-accent`, `--sflt-accent-text`, `--sflt-muted`, `--sflt-line` y `--sflt-gap`. Clases útiles: `.sflt-item.is-live`, `.sflt-day.is-today` y `.sflt-now.is-live`.
 
 ## Licencia
 

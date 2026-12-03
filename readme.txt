@@ -19,7 +19,7 @@ It displays:
 * **Programme schedule**: a list by day, a week view in columns, or a compact "next shows" list.
 * **On air**: the current show, the track playing (from LibreTime live info), what's next and a play button for your stream, refreshed automatically.
 
-Works with any theme: markup is plain HTML that inherits your fonts and colours, with a single configurable accent colour.
+Works with any theme: markup is plain HTML that inherits your fonts and colours. The accent colour is taken from your theme's palette when it has one (block themes), or can be set in the settings.
 
 Features:
 
@@ -79,7 +79,7 @@ If your LibreTime is not reachable from your web server, open "Advanced", choose
 
 == Styling ==
 
-Override these CSS custom properties on `.sflt`: `--sflt-accent`, `--sflt-accent-text`, `--sflt-muted`, `--sflt-line`, `--sflt-gap`. Classes worth knowing: `.sflt-item.is-live`, `.sflt-day.is-today`, `.sflt-now.is-live`.
+The accent colour comes from the setting, else from your theme's palette (a colour named `primary`, `accent` or `accent-1`); text on it is white, or near-black when the accent is too light. You can also override these CSS custom properties on `.sflt`: `--sflt-accent`, `--sflt-accent-text`, `--sflt-muted`, `--sflt-line`, `--sflt-gap`. Classes worth knowing: `.sflt-item.is-live`, `.sflt-day.is-today`, `.sflt-now.is-live`.
 
 == Frequently Asked Questions ==
 
