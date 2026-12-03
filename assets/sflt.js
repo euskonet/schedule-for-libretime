@@ -113,40 +113,109 @@
 	}
 
 	// One shared audio element, so two players on a page never play at once.
+	// Button states: idle (play icon), loading (spinner), playing (stop icon), error (play icon + message).
 	var audio = null;
-	function setPlaying( btn, playing ) {
-		btn.classList.toggle( 'is-playing', playing );
-		btn.setAttribute( 'aria-pressed', playing ? 'true' : 'false' );
-		btn.setAttribute( 'aria-label', btn.getAttribute( playing ? 'data-label-pause' : 'data-label-play' ) );
+	var current = null; // Stream URL the audio element is working on.
+	var loadTimer = null;
+
+	function buttons() {
+		return document.querySelectorAll( '.sflt-play' );
 	}
+
+	function setState( state, url ) {
+		var all = buttons();
+		for ( var i = 0; i < all.length; i++ ) {
+			var btn = all[ i ];
+			var mine = btn.getAttribute( 'data-sflt-stream' ) === url;
+			var s = mine ? state : 'idle';
+			btn.classList.toggle( 'is-loading', s === 'loading' );
+			btn.classList.toggle( 'is-playing', s === 'playing' );
+			btn.classList.toggle( 'is-error', s === 'error' );
+			btn.setAttribute( 'aria-pressed', s === 'loading' || s === 'playing' ? 'true' : 'false' );
+			btn.setAttribute( 'aria-busy', s === 'loading' ? 'true' : 'false' );
+			var label = btn.getAttribute(
+				{ loading: 'data-label-loading', playing: 'data-label-pause', error: 'data-label-error' }[ s ] || 'data-label-play'
+			);
+			btn.setAttribute( 'aria-label', label );
+			btn.title = s === 'error' ? label : '';
+		}
+	}
+
+	function stop() {
+		clearTimeout( loadTimer );
+		if ( audio ) {
+			audio.pause();
+			audio.removeAttribute( 'src' ); // Stop downloading the stream.
+			audio.load();
+		}
+		var url = current;
+		current = null;
+		setState( 'idle', url );
+	}
+
+	function fail() {
+		var url = current;
+		stop();
+		setState( 'error', url );
+	}
+
+	function ensureAudio() {
+		if ( audio ) {
+			return audio;
+		}
+		audio = new Audio();
+		audio.preload = 'none';
+		audio.addEventListener( 'playing', function () {
+			clearTimeout( loadTimer );
+			if ( current ) {
+				setState( 'playing', current );
+			}
+		} );
+		// Buffering again after a network hiccup: show the spinner, don't give up.
+		audio.addEventListener( 'waiting', function () {
+			if ( current && ! audio.paused ) {
+				setState( 'loading', current );
+			}
+		} );
+		audio.addEventListener( 'error', function () {
+			if ( current && audio.getAttribute( 'src' ) ) {
+				fail();
+			}
+		} );
+		return audio;
+	}
+
+	function start( url ) {
+		var a = ensureAudio();
+		current = url;
+		setState( 'loading', url );
+		// Cache-buster: some browsers would otherwise resume a stale buffer of a live stream.
+		a.src = url + ( url.indexOf( '?' ) < 0 ? '?' : '&' ) + '_=' + Date.now();
+		var p = a.play(); // Must run inside the click handler for mobile browsers.
+		if ( p && p.catch ) {
+			p.catch( function ( err ) {
+				// AbortError just means we stopped or switched before it started.
+				if ( current === url && ( ! err || err.name !== 'AbortError' ) ) {
+					fail();
+				}
+			} );
+		}
+		// A stream that never starts (server down, blocked by the browser...) should not spin forever.
+		clearTimeout( loadTimer );
+		loadTimer = setTimeout( function () {
+			if ( current === url && ( a.paused || a.readyState < 3 ) ) {
+				fail();
+			}
+		}, 20000 );
+	}
+
 	function initPlayer( btn ) {
 		btn.addEventListener( 'click', function () {
 			var url = btn.getAttribute( 'data-sflt-stream' );
-			var all = document.querySelectorAll( '.sflt-play' );
-			if ( audio && audio.getAttribute( 'data-src' ) === url && ! audio.paused ) {
-				audio.pause();
-				audio.removeAttribute( 'src' ); // Stop downloading the stream.
-				audio.load();
-				for ( var i = 0; i < all.length; i++ ) {
-					setPlaying( all[ i ], false );
-				}
-				return;
-			}
-			if ( ! audio ) {
-				audio = new Audio();
-				audio.preload = 'none';
-			}
-			// Cache-buster: some browsers would otherwise resume a stale buffer of a live stream.
-			audio.src = url + ( url.indexOf( '?' ) < 0 ? '?' : '&' ) + '_=' + Date.now();
-			audio.setAttribute( 'data-src', url );
-			for ( var j = 0; j < all.length; j++ ) {
-				setPlaying( all[ j ], all[ j ].getAttribute( 'data-sflt-stream' ) === url );
-			}
-			var p = audio.play();
-			if ( p && p.catch ) {
-				p.catch( function () {
-					setPlaying( btn, false );
-				} );
+			if ( current === url ) {
+				stop(); // Pressing while loading or playing stops it.
+			} else {
+				start( url );
 			}
 		} );
 	}

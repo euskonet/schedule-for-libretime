@@ -47,7 +47,7 @@ msgctxt "short day format"
 msgid "D j"
 msgstr "D j"
 
-#: includes/class-sflt-renderer.php:406 includes/class-sflt-renderer.php:408
+#: includes/class-sflt-renderer.php:406 includes/class-sflt-renderer.php:410
 msgid "Listen live"
 msgstr "Entzun zuzenean"
 
@@ -55,11 +55,19 @@ msgstr "Entzun zuzenean"
 msgid "Stop"
 msgstr "Gelditu"
 
-#: includes/class-sflt-renderer.php:425
+#: includes/class-sflt-renderer.php:408
+msgid "Connecting to the live stream…"
+msgstr "Zuzeneko emisioarekin konektatzen…"
+
+#: includes/class-sflt-renderer.php:409
+msgid "The live stream could not be played. Try again."
+msgstr "Ezin izan da zuzeneko emisioa erreproduzitu. Saiatu berriro."
+
+#: includes/class-sflt-renderer.php:428
 msgid "Nothing scheduled right now"
 msgstr "Orain ez dago ezer programatuta"
 
-#: includes/class-sflt-renderer.php:436
+#: includes/class-sflt-renderer.php:439
 msgid "Next:"
 msgstr "Jarraian:"
 

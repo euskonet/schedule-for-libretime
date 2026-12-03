@@ -48,7 +48,7 @@ msgctxt "short day format"
 msgid "D j"
 msgstr "D j"
 
-#: includes/class-sflt-renderer.php:406 includes/class-sflt-renderer.php:408
+#: includes/class-sflt-renderer.php:406 includes/class-sflt-renderer.php:410
 msgid "Listen live"
 msgstr "Escuchar en directo"
 
@@ -56,11 +56,19 @@ msgstr "Escuchar en directo"
 msgid "Stop"
 msgstr "Parar"
 
-#: includes/class-sflt-renderer.php:425
+#: includes/class-sflt-renderer.php:408
+msgid "Connecting to the live stream…"
+msgstr "Conectando con la emisión en directo…"
+
+#: includes/class-sflt-renderer.php:409
+msgid "The live stream could not be played. Try again."
+msgstr "No se ha podido reproducir la emisión en directo. Inténtalo de nuevo."
+
+#: includes/class-sflt-renderer.php:428
 msgid "Nothing scheduled right now"
 msgstr "Ahora no hay nada programado"
 
-#: includes/class-sflt-renderer.php:436
+#: includes/class-sflt-renderer.php:439
 msgid "Next:"
 msgstr "A continuación:"
 

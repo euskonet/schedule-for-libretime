@@ -405,9 +405,12 @@ class SFLT_Renderer {
 			$html .= '<button type="button" class="sflt-play" data-sflt-stream="' . esc_url( $stream ) . '"'
 				. ' data-label-play="' . esc_attr__( 'Listen live', 'schedule-for-libretime' ) . '"'
 				. ' data-label-pause="' . esc_attr__( 'Stop', 'schedule-for-libretime' ) . '"'
+				. ' data-label-loading="' . esc_attr__( 'Connecting to the live stream…', 'schedule-for-libretime' ) . '"'
+				. ' data-label-error="' . esc_attr__( 'The live stream could not be played. Try again.', 'schedule-for-libretime' ) . '"'
 				. ' aria-label="' . esc_attr__( 'Listen live', 'schedule-for-libretime' ) . '" aria-pressed="false">'
 				. '<svg class="sflt-icon-play" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'
 				. '<svg class="sflt-icon-stop" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 7h10v10H7z" fill="currentColor"/></svg>'
+				. '<svg class="sflt-icon-load" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".3"/><path d="M12 3a9 9 0 0 1 9 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>'
 				. '</button>';
 		}
 		$img   = $show_image ? $data['image'] : '';
