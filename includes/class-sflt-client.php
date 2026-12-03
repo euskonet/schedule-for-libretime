@@ -31,6 +31,7 @@ class SFLT_Client {
 			'stream_url'    => '',     // Empty = first stream announced by LibreTime.
 			'hidden_shows'  => array(), // Exact show names to hide.
 			'hide_patterns' => '',     // One wildcard pattern per line, e.g. "Musica*".
+			'live_label'    => '',     // Text of the "On air" badge. Empty = translated default.
 			'accent'        => '',
 			'jsonld'        => 1,
 			'ics'           => 1,
@@ -241,6 +242,16 @@ class SFLT_Client {
 		}
 		$station = self::get_station();
 		return $station['name'] ? $station['name'] : get_bloginfo( 'name' );
+	}
+
+	/**
+	 * Text of the "On air" badge: setting, else the translated default.
+	 *
+	 * @return string
+	 */
+	public static function live_label() {
+		$label = trim( (string) self::settings()['live_label'] );
+		return '' !== $label ? $label : __( 'On air', 'schedule-for-libretime' );
 	}
 
 	/**

@@ -8,7 +8,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: schedule-for-libretime.php:61
+#: schedule-for-libretime.php:73
 msgid "Settings"
 msgstr "Ezarpenak"
 
@@ -47,11 +47,6 @@ msgctxt "short day format"
 msgid "D j"
 msgstr "D j"
 
-#: includes/class-sflt-renderer.php:331 includes/class-sflt-renderer.php:392
-#: blocks/now-playing/index.js:26
-msgid "On air"
-msgstr "Zuzenean"
-
 #: includes/class-sflt-renderer.php:406 includes/class-sflt-renderer.php:408
 msgid "Listen live"
 msgstr "Entzun zuzenean"
@@ -69,15 +64,15 @@ msgid "Next:"
 msgstr "Jarraian:"
 
 #: includes/class-sflt-settings.php:53 includes/class-sflt-settings.php:54
-#: includes/class-sflt-settings.php:158
+#: includes/class-sflt-settings.php:159
 msgid "LibreTime Schedule"
 msgstr "LibreTime programazioa"
 
-#: includes/class-sflt-settings.php:165
+#: includes/class-sflt-settings.php:166
 msgid "LibreTime server"
 msgstr "LibreTime zerbitzaria"
 
-#: includes/class-sflt-settings.php:168
+#: includes/class-sflt-settings.php:169
 msgid ""
 "Just the address of your LibreTime, e.g. radio.example.com. Name, logo, "
 "timezone, streams and schedule are picked up automatically."
@@ -85,11 +80,11 @@ msgstr ""
 "Zure LibreTime-ren helbidea besterik ez, adib. radio.example.com. Izena, "
 "logoa, ordu-zona, streamak eta programazioa automatikoki hartzen dira."
 
-#: includes/class-sflt-settings.php:176
+#: includes/class-sflt-settings.php:177
 msgid "Shows"
 msgstr "Saioak"
 
-#: includes/class-sflt-settings.php:177
+#: includes/class-sflt-settings.php:178
 msgid ""
 "Untick filler blocks (automated music, jingles...) to keep them out of the "
 "schedule and the “Next” line."
@@ -97,15 +92,15 @@ msgstr ""
 "Kendu marka betegarri-blokeei (musika automatikoa, iragarkiak...) "
 "programazioan eta «Jarraian» lerroan ager ez daitezen."
 
-#: includes/class-sflt-settings.php:201
+#: includes/class-sflt-settings.php:202
 msgid "hidden by pattern"
 msgstr "ereduak ezkutatuta"
 
-#: includes/class-sflt-settings.php:230
+#: includes/class-sflt-settings.php:231
 msgid "Also hide shows named"
 msgstr "Ezkutatu izen hau duten saioak ere"
 
-#: includes/class-sflt-settings.php:233
+#: includes/class-sflt-settings.php:234
 msgid ""
 "One per line; * matches anything. Useful for filler blocks created in the "
 "future, e.g. “Music*” hides “Music 03:00”, “Music 04:00”..."
@@ -114,23 +109,23 @@ msgstr ""
 "betegarri-blokeetarako erabilgarria: adib. «Musica*» ereduak «Musica 03:00»,"
 " «Musica 04:00»... ezkutatzen ditu."
 
-#: includes/class-sflt-settings.php:239
+#: includes/class-sflt-settings.php:240
 msgid "Display"
 msgstr "Bistaratzea"
 
-#: includes/class-sflt-settings.php:242
+#: includes/class-sflt-settings.php:243
 msgid "Station name"
 msgstr "Irratiaren izena"
 
-#: includes/class-sflt-settings.php:246
+#: includes/class-sflt-settings.php:247
 msgid "Stream for the play button"
 msgstr "Play botoiaren streama"
 
-#: includes/class-sflt-settings.php:250
+#: includes/class-sflt-settings.php:251
 msgid "Leave empty to use the main stream announced by LibreTime."
 msgstr "Utzi hutsik LibreTime-k iragartzen duen stream nagusia erabiltzeko."
 
-#: includes/class-sflt-settings.php:255
+#: includes/class-sflt-settings.php:256
 msgid ""
 "This stream uses http:// but your site uses https://, so browsers will block"
 " it. Enter an https:// address for the same stream (for example through a "
@@ -140,11 +135,30 @@ msgstr ""
 "nabigatzaileek blokeatu egingo dute. Idatzi stream beraren https:// helbide "
 "bat (adibidez, proxy baten bidez)."
 
-#: includes/class-sflt-settings.php:260
+#: includes/class-sflt-settings.php:261
+msgid "“On air” badge text"
+msgstr "«Zuzenean» etiketaren testua"
+
+#: includes/class-sflt-settings.php:263 includes/class-sflt-client.php:254
+#: blocks/now-playing/index.js:26
+msgid "On air"
+msgstr "Zuzenean"
+
+#: includes/class-sflt-settings.php:264
+msgid ""
+"Shown on the show that is on air and in the “On air” block, e.g. “Live”, "
+"“Now playing”, “Zuzenean”. Leave empty for the default. A label set on an "
+"individual block takes precedence."
+msgstr ""
+"Emititzen ari den saioan eta «Zuzenean» blokean erakusten da. Adibidez: "
+"«Antenan», «Orain entzuten», «En directo». Utzi hutsik lehenetsia "
+"erabiltzeko. Bloke jakin batean jarritako etiketak lehentasuna du."
+
+#: includes/class-sflt-settings.php:268
 msgid "Accent colour"
 msgstr "Nabarmentze-kolorea"
 
-#: includes/class-sflt-settings.php:263
+#: includes/class-sflt-settings.php:271
 msgid ""
 "Used for “Today” and “On air”. Leave empty for the default. Everything else "
 "inherits your theme."
@@ -152,35 +166,35 @@ msgstr ""
 "«Gaur» eta «Zuzenean» etiketetan erabiltzen da. Utzi hutsik lehenetsia "
 "erabiltzeko. Gainerako guztiak zure gaiaren estiloa hartzen du."
 
-#: includes/class-sflt-settings.php:267
+#: includes/class-sflt-settings.php:275
 msgid "Extras"
 msgstr "Gehigarriak"
 
-#: includes/class-sflt-settings.php:269
+#: includes/class-sflt-settings.php:277
 msgid "Add schema.org data so search engines understand the schedule"
 msgstr "Gehitu schema.org datuak bilatzaileek programazioa uler dezaten"
 
-#: includes/class-sflt-settings.php:270
+#: includes/class-sflt-settings.php:278
 msgid "Publish an iCalendar feed listeners can subscribe to"
 msgstr "Argitaratu entzuleek harpidetza egin dezaketen iCalendar jario bat"
 
-#: includes/class-sflt-settings.php:276
+#: includes/class-sflt-settings.php:284
 msgid "Advanced"
 msgstr "Aurreratua"
 
-#: includes/class-sflt-settings.php:279 includes/class-sflt-settings.php:383
+#: includes/class-sflt-settings.php:287 includes/class-sflt-settings.php:391
 msgid "Timezone"
 msgstr "Ordu-zona"
 
-#: includes/class-sflt-settings.php:285
+#: includes/class-sflt-settings.php:293
 msgid "Station timezone (%s)"
 msgstr "Irratiaren ordu-zona (%s)"
 
-#: includes/class-sflt-settings.php:291
+#: includes/class-sflt-settings.php:299
 msgid "Site timezone (%s)"
 msgstr "Gunearen ordu-zona (%s)"
 
-#: includes/class-sflt-settings.php:296
+#: includes/class-sflt-settings.php:304
 msgid ""
 "Times are requested from LibreTime and shown in this timezone, whatever the "
 "visitor’s timezone."
@@ -188,23 +202,23 @@ msgstr ""
 "Orduak ordu-zona honetan eskatzen zaizkio LibreTime-ri eta horrela erakusten"
 " dira, bisitariaren ordu-zona edozein dela ere."
 
-#: includes/class-sflt-settings.php:300
+#: includes/class-sflt-settings.php:308
 msgid "Cache"
 msgstr "Cachea"
 
-#: includes/class-sflt-settings.php:302
+#: includes/class-sflt-settings.php:310
 msgid "minutes"
 msgstr "minutu"
 
-#: includes/class-sflt-settings.php:306
+#: includes/class-sflt-settings.php:314
 msgid "Source"
 msgstr "Jatorria"
 
-#: includes/class-sflt-settings.php:309
+#: includes/class-sflt-settings.php:317
 msgid "LibreTime server (recommended)"
 msgstr "LibreTime zerbitzaria (gomendatua)"
 
-#: includes/class-sflt-settings.php:310
+#: includes/class-sflt-settings.php:318
 msgid ""
 "Custom URLs (when LibreTime is not reachable from this server: a proxy or "
 "cache that returns LibreTime data)"
@@ -212,19 +226,19 @@ msgstr ""
 "URL propioak (LibreTime zerbitzari honetatik eskuragarri ez dagoenean: "
 "LibreTime datuak itzultzen dituen proxy edo cache bat)"
 
-#: includes/class-sflt-settings.php:315
+#: includes/class-sflt-settings.php:323
 msgid "Custom schedule URL"
 msgstr "Programazioaren URL propioa"
 
-#: includes/class-sflt-settings.php:319
+#: includes/class-sflt-settings.php:327
 msgid "Custom live info URL"
 msgstr "Zuzeneko informazioaren URL propioa"
 
-#: includes/class-sflt-settings.php:328
+#: includes/class-sflt-settings.php:336
 msgid "How to use it"
 msgstr "Nola erabili"
 
-#: includes/class-sflt-settings.php:329
+#: includes/class-sflt-settings.php:337
 msgid ""
 "In the block editor, add the “LibreTime Schedule” or “LibreTime On Air” "
 "blocks (they also work in widget areas). Anywhere else, use the shortcodes:"
@@ -233,68 +247,68 @@ msgstr ""
 "blokeak (widget eremuetan ere badabiltza). Beste edozein lekutan, erabili "
 "shortcode hauek:"
 
-#: includes/class-sflt-settings.php:331
+#: includes/class-sflt-settings.php:339
 msgid "Schedule attributes:"
 msgstr "Programazioaren atributuak:"
 
-#: includes/class-sflt-settings.php:332
+#: includes/class-sflt-settings.php:340
 msgid "On air attributes:"
 msgstr "«Zuzenean» atributuak:"
 
-#: includes/class-sflt-settings.php:332
+#: includes/class-sflt-settings.php:340
 msgid "seconds, 0 = off"
 msgstr "segundo, 0 = desgaituta"
 
-#: includes/class-sflt-settings.php:334
+#: includes/class-sflt-settings.php:342
 msgid "iCalendar feed:"
 msgstr "iCalendar jarioa:"
 
-#: includes/class-sflt-settings.php:378
+#: includes/class-sflt-settings.php:386
 msgid "Station"
 msgstr "Irratia"
 
-#: includes/class-sflt-settings.php:381
+#: includes/class-sflt-settings.php:389
 msgid "Server"
 msgstr "Zerbitzaria"
 
-#: includes/class-sflt-settings.php:384 blocks/schedule/index.js:26
+#: includes/class-sflt-settings.php:392 blocks/schedule/index.js:26
 msgid "Schedule"
 msgstr "Programazioa"
 
-#: includes/class-sflt-settings.php:387
+#: includes/class-sflt-settings.php:395
 msgid "%1$d upcoming shows (last update: %2$s)"
 msgstr "hurrengo %1$d saio (azken eguneraketa: %2$s)"
 
-#: includes/class-sflt-settings.php:392
+#: includes/class-sflt-settings.php:400
 msgid "the station could not be reached; showing the last copy received."
 msgstr ""
 "ezin izan da irratiarekin konektatu; jasotako azken kopia erakusten da."
 
-#: includes/class-sflt-settings.php:400
+#: includes/class-sflt-settings.php:408
 msgid "Next"
 msgstr "Hurrengoak"
 
-#: includes/class-sflt-settings.php:402
+#: includes/class-sflt-settings.php:410
 msgid "Now playing"
 msgstr "Orain entzuten"
 
-#: includes/class-sflt-settings.php:402
+#: includes/class-sflt-settings.php:410
 msgid "available"
 msgstr "eskuragarri"
 
-#: includes/class-sflt-settings.php:402
+#: includes/class-sflt-settings.php:410
 msgid "not available (only the scheduled show will be shown)"
 msgstr "ez dago eskuragarri (aurreikusitako saioa bakarrik erakutsiko da)"
 
-#: includes/class-sflt-settings.php:408
+#: includes/class-sflt-settings.php:416
 msgid "Streams"
 msgstr "Streamak"
 
-#: includes/class-sflt-client.php:336
+#: includes/class-sflt-client.php:379
 msgid "The LibreTime station is not configured yet."
 msgstr "LibreTime irratia ez dago oraindik konfiguratuta."
 
-#: includes/class-sflt-client.php:458
+#: includes/class-sflt-client.php:501
 msgid ""
 "LibreTime refused the request. In LibreTime, go to Settings → General and "
 "enable public access to the schedule (“Public LibreTime API” / “Allow remote"
@@ -304,11 +318,11 @@ msgstr ""
 " eta gaitu programaziorako sarbide publikoa («Public LibreTime API» / «Allow"
 " remote websites to access schedule info»)."
 
-#: includes/class-sflt-client.php:461
+#: includes/class-sflt-client.php:504
 msgid "The station answered with HTTP error %d."
 msgstr "Irratiak %d HTTP errorearekin erantzun du."
 
-#: includes/class-sflt-client.php:463
+#: includes/class-sflt-client.php:506
 msgid "The station did not return valid JSON. Check the URL."
 msgstr "Irratiak ez du JSON baliozkorik itzuli. Egiaztatu URLa."
 
@@ -317,8 +331,10 @@ msgid "Label"
 msgstr "Etiketa"
 
 #: blocks/now-playing/index.js:29
-msgid "Leave empty for “On air”."
-msgstr "Utzi hutsik «Zuzenean» erabiltzeko."
+msgid "Leave empty to use the text set in Settings → LibreTime Schedule."
+msgstr ""
+"Utzi hutsik Ezarpenak → LibreTime Schedule atalean zehaztutako testua "
+"erabiltzeko."
 
 #: blocks/now-playing/index.js:33
 msgid "Show current track"

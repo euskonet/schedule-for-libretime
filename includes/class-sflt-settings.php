@@ -121,6 +121,7 @@ class SFLT_Settings {
 		}
 		$out['cache_minutes'] = min( 1440, max( 1, absint( $in['cache_minutes'] ?? 10 ) ) );
 		$out['station_name']  = sanitize_text_field( $in['station_name'] ?? '' );
+		$out['live_label']    = sanitize_text_field( $in['live_label'] ?? '' );
 		$out['accent']        = (string) sanitize_hex_color( $in['accent'] ?? '' );
 		$out['jsonld']        = empty( $in['jsonld'] ) ? 0 : 1;
 		$out['ics']           = empty( $in['ics'] ) ? 0 : 1;
@@ -254,6 +255,13 @@ class SFLT_Settings {
 								?>
 								<div class="notice notice-warning inline"><p><?php esc_html_e( 'This stream uses http:// but your site uses https://, so browsers will block it. Enter an https:// address for the same stream (for example through a proxy).', 'schedule-for-libretime' ); ?></p></div>
 							<?php endif; ?>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="sflt-live-label"><?php esc_html_e( '“On air” badge text', 'schedule-for-libretime' ); ?></label></th>
+						<td>
+							<input type="text" id="sflt-live-label" class="regular-text" maxlength="40" name="<?php echo $field( 'live_label' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" value="<?php echo esc_attr( $s['live_label'] ); ?>" placeholder="<?php esc_attr_e( 'On air', 'schedule-for-libretime' ); ?>">
+							<p class="description"><?php esc_html_e( 'Shown on the show that is on air and in the “On air” block, e.g. “Live”, “Now playing”, “Zuzenean”. Leave empty for the default. A label set on an individual block takes precedence.', 'schedule-for-libretime' ); ?></p>
 						</td>
 					</tr>
 					<tr>

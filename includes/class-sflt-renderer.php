@@ -328,7 +328,7 @@ class SFLT_Renderer {
 			$name = '<a href="' . esc_url( $item['url'] ) . '">' . $name . '</a>';
 		}
 		$html .= '<span class="sflt-name">' . $name . '</span>';
-		$html .= ' <span class="sflt-badge">' . esc_html__( 'On air', 'schedule-for-libretime' ) . '</span>';
+		$html .= ' <span class="sflt-badge">' . esc_html( SFLT_Client::live_label() ) . '</span>';
 		if ( $opts['show_description'] && $item['description'] ) {
 			$html .= '<p class="sflt-desc">' . esc_html( $item['description'] ) . '</p>';
 		}
@@ -389,7 +389,7 @@ class SFLT_Renderer {
 		self::enqueue();
 
 		$data  = self::now_data();
-		$label = '' !== trim( (string) $atts['label'] ) ? $atts['label'] : __( 'On air', 'schedule-for-libretime' );
+		$label = '' !== trim( (string) $atts['label'] ) ? $atts['label'] : SFLT_Client::live_label();
 
 		$classes = trim( 'sflt sflt-now' . ( $data['show'] || $data['track'] ? ' is-live' : '' ) . ' ' . self::class_list( $atts['class'] ) );
 		$attrs   = array(

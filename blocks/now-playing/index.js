@@ -26,7 +26,7 @@
 						{ title: __( 'On air', 'schedule-for-libretime' ) },
 						el( c.TextControl, {
 							label: __( 'Label', 'schedule-for-libretime' ),
-							help: __( 'Leave empty for “On air”.', 'schedule-for-libretime' ),
+							help: __( 'Leave empty to use the text set in Settings → LibreTime Schedule.', 'schedule-for-libretime' ),
 							value: a.label,
 							onChange: set( 'label' ),
 						} ),
