@@ -4,7 +4,7 @@ Tags: radio, libretime, schedule, now playing, broadcast
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -107,6 +107,13 @@ Probably: LibreTime keeps Airtime's `week-info` and `live-info` APIs. Only Libre
 4. Block editor with live preview and options.
 
 == Changelog ==
+
+= 1.1.0 =
+* New setting to change the text of the "On air" badge.
+* The accent colour is taken from the theme's palette (block themes) when none is set; text on it turns dark when the accent is too light.
+* Play button: spinner while the stream connects, stop icon only once sound is playing, and an error state if the stream cannot be played.
+* Play button styles can no longer be overridden by theme button rules.
+* The track line no longer repeats the show name, also when the show has a suffix such as "(Repetición)".
 
 = 1.0.0 =
 * First release.
