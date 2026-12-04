@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Schedule for LibreTime 1.2.0\n"
+"Project-Id-Version: Schedule for LibreTime 1.3.0\n"
 "Language: es_ES\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -12,63 +12,79 @@ msgstr ""
 msgid "Settings"
 msgstr "Ajustes"
 
-#: includes/class-sflt-renderer.php:151 includes/class-sflt-rest.php:60
+#: includes/class-sflt-renderer.php:154 includes/class-sflt-rest.php:60
 #: includes/class-sflt-rest.php:99
 msgid "The programme schedule is not available right now."
 msgstr "La programación no está disponible en este momento."
 
-#: includes/class-sflt-renderer.php:210
-msgid "No upcoming shows."
-msgstr "No hay próximos programas."
-
-#: includes/class-sflt-renderer.php:246
-msgctxt "day heading date format"
-msgid "l, F j"
-msgstr "l j \\d\\e F"
-
-#: includes/class-sflt-renderer.php:257 includes/class-sflt-renderer.php:312
-msgid "Today"
-msgstr "Hoy"
-
-#: includes/class-sflt-renderer.php:259 includes/class-sflt-renderer.php:314
-msgid "Tomorrow"
-msgstr "Mañana"
-
-#: includes/class-sflt-renderer.php:275
-msgid "No shows scheduled."
-msgstr "Sin programas."
-
-#: includes/class-sflt-renderer.php:281
+#: includes/class-sflt-renderer.php:207 includes/class-sflt-renderer.php:294
 msgid "Showing a cached copy: the station could not be reached."
 msgstr ""
 "Mostrando una copia en caché: no se ha podido contactar con la emisora."
 
-#: includes/class-sflt-renderer.php:317
+#: includes/class-sflt-renderer.php:223
+msgid "No upcoming shows."
+msgstr "No hay próximos programas."
+
+#: includes/class-sflt-renderer.php:259 includes/class-sflt-renderer.php:336
+msgctxt "day heading date format"
+msgid "l, F j"
+msgstr "l j \\d\\e F"
+
+#: includes/class-sflt-renderer.php:270 includes/class-sflt-renderer.php:639
+msgid "Today"
+msgstr "Hoy"
+
+#: includes/class-sflt-renderer.php:272 includes/class-sflt-renderer.php:641
+msgid "Tomorrow"
+msgstr "Mañana"
+
+#: includes/class-sflt-renderer.php:288 includes/class-sflt-renderer.php:474
+msgid "No shows scheduled."
+msgstr "Sin programas."
+
+#: includes/class-sflt-renderer.php:327
+msgid "This week"
+msgstr "Esta semana"
+
+#: includes/class-sflt-renderer.php:327
+msgid "Next week"
+msgstr "Semana siguiente"
+
+#: includes/class-sflt-renderer.php:334 includes/class-sflt-renderer.php:644
 msgctxt "short day format"
 msgid "D j"
 msgstr "D j"
 
-#: includes/class-sflt-renderer.php:406 includes/class-sflt-renderer.php:410
+#: includes/class-sflt-renderer.php:411
+msgid "No schedule has been published for this week yet."
+msgstr "Todavía no hay programación publicada para esta semana."
+
+#: includes/class-sflt-renderer.php:486
+msgid "Times are shown in %s time."
+msgstr "Horario de %s."
+
+#: includes/class-sflt-renderer.php:733 includes/class-sflt-renderer.php:737
 msgid "Listen live"
 msgstr "Escuchar en directo"
 
-#: includes/class-sflt-renderer.php:407
+#: includes/class-sflt-renderer.php:734
 msgid "Stop"
 msgstr "Parar"
 
-#: includes/class-sflt-renderer.php:408
+#: includes/class-sflt-renderer.php:735
 msgid "Connecting to the live stream…"
 msgstr "Conectando con la emisión en directo…"
 
-#: includes/class-sflt-renderer.php:409
+#: includes/class-sflt-renderer.php:736
 msgid "The live stream could not be played. Try again."
 msgstr "No se ha podido reproducir la emisión en directo. Inténtalo de nuevo."
 
-#: includes/class-sflt-renderer.php:428
+#: includes/class-sflt-renderer.php:755
 msgid "Nothing scheduled right now"
 msgstr "Ahora no hay nada programado"
 
-#: includes/class-sflt-renderer.php:439
+#: includes/class-sflt-renderer.php:766
 msgid "Next:"
 msgstr "A continuación:"
 
@@ -292,6 +308,10 @@ msgstr ""
 msgid "Schedule attributes:"
 msgstr "Atributos de la programación:"
 
+#: includes/class-sflt-settings.php:340
+msgid "for the grid also"
+msgstr "para la parrilla, además"
+
 #: includes/class-sflt-settings.php:341
 msgid "On air attributes:"
 msgstr "Atributos de «En directo»:"
@@ -413,35 +433,43 @@ msgstr "Semana (columnas)"
 msgid "Next shows"
 msgstr "Próximos programas"
 
-#: blocks/schedule/index.js:37
+#: blocks/schedule/index.js:34
+msgid "Timetable (grid)"
+msgstr "Parrilla (horario)"
+
+#: blocks/schedule/index.js:38
 msgid "Title"
 msgstr "Título"
 
-#: blocks/schedule/index.js:39
+#: blocks/schedule/index.js:41
+msgid "Include next week"
+msgstr "Incluir la semana siguiente"
+
+#: blocks/schedule/index.js:48
 msgid "Days"
 msgstr "Días"
 
-#: blocks/schedule/index.js:41
+#: blocks/schedule/index.js:50
 msgid "Maximum shows (0 = no limit)"
 msgstr "Máximo de programas (0 = sin límite)"
 
-#: blocks/schedule/index.js:47
+#: blocks/schedule/index.js:56
 msgid "Show end time"
 msgstr "Mostrar hora de fin"
 
-#: blocks/schedule/index.js:48
+#: blocks/schedule/index.js:57
 msgid "Show descriptions"
 msgstr "Mostrar descripciones"
 
-#: blocks/schedule/index.js:49
+#: blocks/schedule/index.js:58
 msgid "Show images"
 msgstr "Mostrar imágenes"
 
-#: blocks/schedule/index.js:51
+#: blocks/schedule/index.js:60
 msgid "Show days without shows"
 msgstr "Mostrar días sin programas"
 
-#: blocks/schedule/index.js:52
+#: blocks/schedule/index.js:61
 msgid "Link to the show website"
 msgstr "Enlazar a la web del programa"
 

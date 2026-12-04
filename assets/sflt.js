@@ -13,16 +13,19 @@
 		for ( var r = 0; r < roots.length; r++ ) {
 			var root = roots[ r ];
 			var hidePast = root.getAttribute( 'data-sflt-hide-past' ) === '1';
-			var items = root.querySelectorAll( '.sflt-item[data-start]' );
+			var items = root.querySelectorAll( '.sflt-item[data-start], .sflt-grid-event[data-start]' );
 			for ( var i = 0; i < items.length; i++ ) {
 				var li = items[ i ];
 				var s = +li.getAttribute( 'data-start' );
 				var e = +li.getAttribute( 'data-end' );
+				var past = e > s ? e <= now : s < now;
 				li.classList.toggle( 'is-live', s <= now && now < e );
+				li.classList.toggle( 'is-past', past );
 				if ( hidePast ) {
-					li.hidden = e > s ? e <= now : s < now;
+					li.hidden = past;
 				}
 			}
+			tickGrid( root, now );
 			if ( hidePast ) {
 				var days = root.querySelectorAll( '.sflt-day' );
 				for ( var d = 0; d < days.length; d++ ) {
@@ -34,6 +37,65 @@
 				}
 			}
 		}
+	}
+
+	// Timetable: today's column, past days and the "now" line.
+	function tickGrid( root, now ) {
+		var grids = root.querySelectorAll( '.sflt-grid' );
+		for ( var g = 0; g < grids.length; g++ ) {
+			var grid = grids[ g ];
+			var cells = grid.querySelectorAll( '.sflt-grid-day[data-start], .sflt-grid-col[data-start]' );
+			var todayCol = null;
+			for ( var c = 0; c < cells.length; c++ ) {
+				var s = +cells[ c ].getAttribute( 'data-start' );
+				var e = +cells[ c ].getAttribute( 'data-end' );
+				var today = s <= now && now < e;
+				cells[ c ].classList.toggle( 'is-today', today );
+				cells[ c ].classList.toggle( 'is-past', e <= now );
+				if ( today && cells[ c ].classList.contains( 'sflt-grid-col' ) ) {
+					todayCol = cells[ c ];
+				}
+			}
+			var line = grid.querySelector( '.sflt-grid-now' );
+			if ( ! line ) {
+				continue;
+			}
+			if ( ! todayCol ) {
+				line.hidden = true;
+				continue;
+			}
+			// One grid row = 5 minutes; row 1 is the header.
+			var minutes = Math.floor( ( now - +todayCol.getAttribute( 'data-start' ) ) / 60 );
+			line.style.gridRow = String( 2 + Math.floor( minutes / 5 ) );
+			line.style.gridColumn = todayCol.style.gridColumn;
+			line.hidden = false;
+		}
+	}
+
+	// Timetable: "This week" / "Next week" buttons.
+	function initGridTabs( root ) {
+		var nav = root.querySelector( '.sflt-grid-nav' );
+		if ( ! nav ) {
+			return;
+		}
+		var tabs = nav.querySelectorAll( '.sflt-grid-tab' );
+		var weeks = root.querySelectorAll( '.sflt-grid-week' );
+		function show( w ) {
+			for ( var i = 0; i < weeks.length; i++ ) {
+				weeks[ i ].hidden = weeks[ i ].getAttribute( 'data-week' ) !== w;
+			}
+			for ( var j = 0; j < tabs.length; j++ ) {
+				tabs[ j ].setAttribute( 'aria-pressed', tabs[ j ].getAttribute( 'data-week' ) === w ? 'true' : 'false' );
+			}
+		}
+		nav.addEventListener( 'click', function ( event ) {
+			var tab = event.target.closest( '.sflt-grid-tab' );
+			if ( tab ) {
+				show( tab.getAttribute( 'data-week' ) );
+			}
+		} );
+		nav.hidden = false;
+		show( '0' );
 	}
 
 	function setText( el, text ) {
@@ -224,6 +286,10 @@
 		var players = document.querySelectorAll( '.sflt-play' );
 		for ( var k = 0; k < players.length; k++ ) {
 			initPlayer( players[ k ] );
+		}
+		var grids = document.querySelectorAll( '.sflt-layout-grid' );
+		for ( var gi = 0; gi < grids.length; gi++ ) {
+			initGridTabs( grids[ gi ] );
 		}
 		tickSchedules();
 		setInterval( tickSchedules, 30000 );

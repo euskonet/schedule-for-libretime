@@ -26,7 +26,7 @@ class SFLT_Renderer {
 	 */
 	public static function schedule_defaults() {
 		return array(
-			'layout'           => 'list',  // list | week | upcoming.
+			'layout'           => 'list',  // list | week | upcoming | grid.
 			'days'             => 7,
 			'limit'            => 0,
 			'title'            => '',
@@ -38,6 +38,9 @@ class SFLT_Renderer {
 			'hide_past'        => 1,
 			'heading'          => 'h3',
 			'class'            => '',
+			'weeks'            => 2,       // Grid: 1 = this week, 2 = this week and next.
+			'day_start'        => 'auto',  // Grid: hour the broadcast day starts at (0-23), or auto.
+			'timezone_note'    => 1,       // Grid: say which timezone the times are in.
 		);
 	}
 
@@ -164,7 +167,7 @@ class SFLT_Renderer {
 	 */
 	public static function render_schedule( array $atts, $wrapper = '' ) {
 		$atts   = wp_parse_args( $atts, self::schedule_defaults() );
-		$layout = in_array( $atts['layout'], array( 'list', 'week', 'upcoming' ), true ) ? $atts['layout'] : 'list';
+		$layout = in_array( $atts['layout'], array( 'list', 'week', 'upcoming', 'grid' ), true ) ? $atts['layout'] : 'list';
 		$days   = min( 14, max( 1, (int) $atts['days'] ) );
 		$limit  = max( 0, (int) $atts['limit'] );
 		if ( 'upcoming' === $layout && ! $limit ) {
@@ -182,7 +185,8 @@ class SFLT_Renderer {
 		self::enqueue();
 
 		$classes = trim( 'sflt sflt-schedule sflt-layout-' . $layout . ' ' . self::class_list( $atts['class'] ) );
-		$html    = '<div' . self::open_attrs( $classes, $wrapper, array( 'sflt-hide-past' => self::bool( $atts['hide_past'] ) ? '1' : '0' ) ) . '>';
+		$hide    = 'grid' !== $layout && self::bool( $atts['hide_past'] ); // The grid keeps past shows, dimmed.
+		$html    = '<div' . self::open_attrs( $classes, $wrapper, array( 'sflt-hide-past' => $hide ? '1' : '0' ) ) . '>';
 		if ( '' !== trim( (string) $atts['title'] ) ) {
 			$html .= '<' . $heading . ' class="sflt-title">' . esc_html( $atts['title'] ) . '</' . $heading . '>';
 		}
@@ -195,6 +199,15 @@ class SFLT_Renderer {
 		$tz    = SFLT_Client::timezone();
 		$now   = time();
 		$today = wp_date( 'Y-m-d', $now, $tz );
+
+		if ( 'grid' === $layout ) {
+			$day_tag = 'p' === $heading ? 'p' : 'h' . min( 6, (int) substr( $heading, 1 ) + ( '' !== trim( (string) $atts['title'] ) ? 1 : 0 ) );
+			$html   .= self::grid_html( $schedule['items'], $atts, $opts, $tz, $now, $day_tag );
+			if ( $schedule['stale'] && current_user_can( 'manage_options' ) ) {
+				$html .= '<p class="sflt-stale">' . esc_html__( 'Showing a cached copy: the station could not be reached.', 'schedule-for-libretime' ) . '</p>';
+			}
+			return $html . '</div>';
+		}
 
 		// Upcoming shows only (including the one on air), optionally capped.
 		$items = array();
@@ -282,6 +295,321 @@ class SFLT_Renderer {
 		}
 
 		return $html . '</div>';
+	}
+
+	/**
+	 * Timetable: one column per day, time running down, for this week (and optionally the next).
+	 *
+	 * The "broadcast day" starts after the night gap (e.g. 07:00) so that a show running past
+	 * midnight stays in the column of the day it started. Long stretches with no shows in the
+	 * whole week are drawn compressed. Narrow containers get a list per day instead (CSS).
+	 *
+	 * @param array[]      $items   Shows.
+	 * @param array        $atts    Attributes.
+	 * @param array        $opts    Item options.
+	 * @param DateTimeZone $tz      Timezone.
+	 * @param int          $now     Now.
+	 * @param string       $day_tag Heading tag for days in the list fallback.
+	 * @return string
+	 */
+	private static function grid_html( array $items, array $atts, array $opts, DateTimeZone $tz, $now, $day_tag ) {
+		$weeks       = min( 2, max( 1, (int) $atts['weeks'] ) );
+		$sow         = (int) get_option( 'start_of_week', 1 );
+		$today       = ( new DateTimeImmutable( '@' . $now ) )->setTimezone( $tz )->setTime( 0, 0 );
+		$first_day   = $today->modify( '-' . ( ( (int) $today->format( 'w' ) - $sow + 7 ) % 7 ) . ' days' );
+		$time_format = get_option( 'time_format', 'H:i' );
+
+		list( $start_hour, $span ) = self::grid_hours( $items, $tz, $first_day, 7 * $weeks, $atts['day_start'] );
+
+		$html = '';
+		if ( 2 === $weeks ) {
+			$html .= '<div class="sflt-grid-nav" hidden>';
+			foreach ( array( __( 'This week', 'schedule-for-libretime' ), __( 'Next week', 'schedule-for-libretime' ) ) as $w => $label ) {
+				$html .= '<button type="button" class="sflt-grid-tab" data-week="' . $w . '" aria-pressed="' . ( 0 === $w ? 'true' : 'false' ) . '">' . esc_html( $label ) . '</button>';
+			}
+			$html .= '</div>';
+		}
+
+		/* translators: Short date format for the timetable's day headers, e.g. "Mon 30". */
+		$head_format = _x( 'D j', 'short day format', 'schedule-for-libretime' );
+		/* translators: Date format for day headings, see https://www.php.net/manual/datetime.format.php */
+		$long_format = _x( 'l, F j', 'day heading date format', 'schedule-for-libretime' );
+
+		for ( $w = 0; $w < $weeks; $w++ ) {
+			$days = array();
+			for ( $d = 0; $d < 7; $d++ ) {
+				$date   = $first_day->modify( '+' . ( 7 * $w + $d ) . ' days' );
+				$start  = $date->setTime( $start_hour, 0 )->getTimestamp();
+				$days[] = array(
+					'date'     => $date,
+					'start'    => $start,
+					'end'      => $start + $span * HOUR_IN_SECONDS,
+					'segments' => array(),
+				);
+			}
+
+			// Cut each show into the part that falls inside each broadcast day.
+			$busy = array_fill( 0, $span, false );
+			foreach ( $items as $item ) {
+				$end = $item['end'] > $item['start'] ? $item['end'] : $item['start'] + 15 * MINUTE_IN_SECONDS;
+				foreach ( $days as $d => $day ) {
+					if ( $item['start'] >= $day['end'] || $end <= $day['start'] ) {
+						continue;
+					}
+					$m0 = self::grid_minute( max( $item['start'], $day['start'] ), $day['date'], $start_hour, $span, $tz );
+					$m1 = $end >= $day['end'] ? $span * 60 : self::grid_minute( $end, $day['date'], $start_hour, $span, $tz );
+					if ( $m1 <= $m0 ) {
+						continue;
+					}
+					$days[ $d ]['segments'][] = array(
+						'item'   => $item,
+						'm0'     => $m0,
+						'm1'     => $m1,
+						'before' => $item['start'] < $day['start'],
+						'after'  => $end > $day['end'],
+					);
+					for ( $h = intdiv( $m0, 60 ); $h < $span && $h * 60 < $m1; $h++ ) {
+						$busy[ $h ] = true;
+					}
+				}
+			}
+
+			// Rows: 5 minutes each. Runs of 2+ empty hours are drawn compressed.
+			$gap = array_fill( 0, $span, false );
+			for ( $h = 0; $h < $span; ) {
+				if ( $busy[ $h ] ) {
+					++$h;
+					continue;
+				}
+				$run = $h;
+				while ( $run < $span && ! $busy[ $run ] ) {
+					++$run;
+				}
+				if ( $run - $h >= 2 ) {
+					for ( $k = $h; $k < $run; $k++ ) {
+						$gap[ $k ] = true;
+					}
+				}
+				$h = $run;
+			}
+			$rows = array( 'auto' );
+			for ( $h = 0; $h < $span; ) {
+				$k = $h;
+				while ( $k < $span && $gap[ $k ] === $gap[ $h ] ) {
+					++$k;
+				}
+				$rows[] = 'repeat(' . ( ( $k - $h ) * 12 ) . ', calc(var(' . ( $gap[ $h ] ? '--sflt-hour-gap' : '--sflt-hour' ) . ') / 12))';
+				$h      = $k;
+			}
+
+			$last  = $days[6]['date'];
+			$label = wp_date( 'j M', $first_day->modify( '+' . ( 7 * $w ) . ' days' )->getTimestamp(), $tz ) . ' – ' . wp_date( 'j M', $last->setTime( 12, 0 )->getTimestamp(), $tz );
+
+			$html .= '<section class="sflt-grid-week" data-week="' . $w . '" aria-label="' . esc_attr( $label ) . '">';
+			if ( ! in_array( true, $busy, true ) ) {
+				// Typical for next week before the station has scheduled it.
+				$html .= '<p class="sflt-empty">' . esc_html__( 'No schedule has been published for this week yet.', 'schedule-for-libretime' ) . '</p></section>';
+				continue;
+			}
+			$html .= '<div class="sflt-grid" style="grid-template-rows:' . esc_attr( implode( ' ', $rows ) ) . '">';
+			$html .= '<div class="sflt-grid-corner" style="grid-area:1/1"></div>';
+
+			foreach ( $days as $d => $day ) {
+				$state = self::grid_day_state( $day, $now );
+				$col   = $d + 2;
+				$html .= '<div class="sflt-grid-day' . $state . '" style="grid-area:1/' . $col . '" data-start="' . (int) $day['start'] . '" data-end="' . (int) $day['end'] . '">'
+					. esc_html( wp_date( $head_format, $day['date']->setTime( 12, 0 )->getTimestamp(), $tz ) ) . '</div>';
+				$html .= '<div class="sflt-grid-col' . $state . '" style="grid-row:2/-1;grid-column:' . $col . '" data-start="' . (int) $day['start'] . '" data-end="' . (int) $day['end'] . '" aria-hidden="true"></div>';
+			}
+
+			$hour0 = $first_day->setTime( $start_hour, 0 )->getTimestamp();
+			for ( $h = 0; $h < $span; $h++ ) {
+				if ( $gap[ $h ] && $h > 0 && $gap[ $h - 1 ] ) {
+					continue; // Inside a compressed run: one marker for the whole run.
+				}
+				$row   = 2 + $h * 12;
+				$label = wp_date( $time_format, $hour0 + $h * HOUR_IN_SECONDS, $tz );
+				if ( $gap[ $h ] ) {
+					$len = 0;
+					while ( $h + $len < $span && $gap[ $h + $len ] ) {
+						++$len;
+					}
+					$html .= '<div class="sflt-grid-gap" style="grid-row:' . $row . '/span ' . ( $len * 12 ) . ';grid-column:2/-1" aria-hidden="true"></div>';
+				}
+				$html .= '<div class="sflt-grid-line" style="grid-row:' . $row . ';grid-column:2/-1" aria-hidden="true"></div>';
+				$html .= '<div class="sflt-grid-time' . ( $gap[ $h ] ? ' is-gap' : '' ) . '" style="grid-row:' . $row . '/span 12;grid-column:1" aria-hidden="true">' . esc_html( $label ) . '</div>';
+			}
+
+			foreach ( $days as $d => $day ) {
+				$day_name = wp_date( $long_format, $day['date']->setTime( 12, 0 )->getTimestamp(), $tz );
+				foreach ( $day['segments'] as $seg ) {
+					$html .= self::grid_event_html( $seg, $d + 2, $day_name, $opts, $tz, $now );
+				}
+			}
+			$html .= '<div class="sflt-grid-now" hidden aria-hidden="true"></div>';
+			$html .= '</div>';
+
+			// List version of the same week, shown instead of the grid in narrow containers.
+			$html .= '<div class="sflt-grid-list">';
+			foreach ( $days as $day ) {
+				$list = array();
+				foreach ( $day['segments'] as $seg ) {
+					if ( ! $seg['before'] ) {
+						$list[] = $seg['item'];
+					}
+				}
+				if ( ! $list && ! self::bool( $atts['show_empty'] ) ) {
+					continue;
+				}
+				$noon  = $day['date']->setTime( 12, 0 )->getTimestamp();
+				$html .= '<section class="sflt-day' . self::grid_day_state( $day, $now ) . '">';
+				$html .= '<' . $day_tag . ' class="sflt-day-title"><span class="sflt-day-date">' . esc_html( wp_date( $long_format, $noon, $tz ) ) . '</span></' . $day_tag . '>';
+				if ( $list ) {
+					$html .= '<ul class="sflt-items">';
+					foreach ( $list as $item ) {
+						$html .= self::item_html( $item, $opts, $tz, $now );
+					}
+					$html .= '</ul>';
+				} else {
+					$html .= '<p class="sflt-empty">' . esc_html__( 'No shows scheduled.', 'schedule-for-libretime' ) . '</p>';
+				}
+				$html .= '</section>';
+			}
+			$html .= '</div>';
+			$html .= '</section>';
+		}
+
+		if ( self::bool( $atts['timezone_note'] ) ) {
+			$city  = str_replace( '_', ' ', substr( strrchr( '/' . $tz->getName(), '/' ), 1 ) );
+			$html .= '<p class="sflt-grid-tz">' . esc_html(
+				/* translators: %s: city of the timezone, e.g. "Madrid". */
+				sprintf( __( 'Times are shown in %s time.', 'schedule-for-libretime' ), $city )
+			) . '</p>';
+		}
+
+		return $html;
+	}
+
+	/**
+	 * Which hours the timetable shows: it starts after the night gap (the longest stretch
+	 * without shows that contains 04:00) and spans 24 hours minus that gap.
+	 *
+	 * @param array[]           $items     Shows.
+	 * @param DateTimeZone      $tz        Timezone.
+	 * @param DateTimeImmutable $first_day First day shown, at midnight.
+	 * @param int               $num_days  Days shown.
+	 * @param mixed             $override  'auto' or an hour (0-23).
+	 * @return int[] { start hour, number of hours }
+	 */
+	private static function grid_hours( array $items, DateTimeZone $tz, DateTimeImmutable $first_day, $num_days, $override ) {
+		if ( is_numeric( $override ) && (int) $override >= 0 && (int) $override <= 23 ) {
+			return array( (int) $override, 24 );
+		}
+		$from = $first_day->getTimestamp();
+		$to   = $first_day->modify( '+' . ( $num_days + 1 ) . ' days' )->getTimestamp();
+		$busy = array_fill( 0, 24, false );
+		$any  = false;
+		foreach ( $items as $item ) {
+			$end = min( $item['end'] > $item['start'] ? $item['end'] : $item['start'] + 900, $item['start'] + DAY_IN_SECONDS );
+			if ( $end <= $from || $item['start'] >= $to ) {
+				continue;
+			}
+			$any = true;
+			$t   = ( new DateTimeImmutable( '@' . $item['start'] ) )->setTimezone( $tz );
+			$t   = $t->setTime( (int) $t->format( 'G' ), 0 );
+			while ( $t->getTimestamp() < $end ) {
+				$busy[ (int) $t->format( 'G' ) ] = true;
+				$t                               = $t->modify( '+1 hour' );
+			}
+		}
+		if ( ! $any || $busy[4] ) {
+			return array( 0, 24 );
+		}
+		$a = 4;
+		$b = 4;
+		while ( $b - $a < 23 && ! $busy[ ( $a + 23 ) % 24 ] ) {
+			--$a;
+		}
+		while ( $b - $a < 23 && ! $busy[ ( $b + 1 ) % 24 ] ) {
+			++$b;
+		}
+		return array( ( $b + 1 ) % 24, 24 - ( $b - $a + 1 ) );
+	}
+
+	/**
+	 * Minutes from the start of a broadcast day, by wall clock (so DST days line up with the hour labels).
+	 *
+	 * @param int               $ts         Timestamp.
+	 * @param DateTimeImmutable $date       The broadcast day's date.
+	 * @param int               $start_hour Hour the broadcast day starts at.
+	 * @param int               $span       Hours shown.
+	 * @param DateTimeZone      $tz         Timezone.
+	 * @return int
+	 */
+	private static function grid_minute( $ts, DateTimeImmutable $date, $start_hour, $span, DateTimeZone $tz ) {
+		$local = ( new DateTimeImmutable( '@' . $ts ) )->setTimezone( $tz );
+		$days  = (int) $date->diff( $local->setTime( 0, 0 ) )->format( '%r%a' );
+		$m     = $days * 1440 + (int) $local->format( 'G' ) * 60 + (int) $local->format( 'i' ) - $start_hour * 60;
+		return max( 0, min( $span * 60, $m ) );
+	}
+
+	/**
+	 * " is-today" / " is-past" for a broadcast day.
+	 *
+	 * @param array $day Day.
+	 * @param int   $now Now.
+	 * @return string
+	 */
+	private static function grid_day_state( array $day, $now ) {
+		if ( $day['start'] <= $now && $now < $day['end'] ) {
+			return ' is-today';
+		}
+		return $day['end'] <= $now ? ' is-past' : '';
+	}
+
+	/**
+	 * One show in the timetable.
+	 *
+	 * @param array        $seg      Segment of a show within a day.
+	 * @param int          $col      Grid column.
+	 * @param string       $day_name Day name for screen readers.
+	 * @param array        $opts     Options.
+	 * @param DateTimeZone $tz       Timezone.
+	 * @param int          $now      Now.
+	 * @return string
+	 */
+	private static function grid_event_html( array $seg, $col, $day_name, array $opts, DateTimeZone $tz, $now ) {
+		$item        = $seg['item'];
+		$time_format = get_option( 'time_format', 'H:i' );
+		$from        = wp_date( $time_format, $item['start'], $tz );
+		$to          = $item['end'] > $item['start'] ? wp_date( $time_format, $item['end'], $tz ) : '';
+		$when        = $from . ( $to ? '–' . $to : '' );
+		$row0        = 2 + intdiv( $seg['m0'], 5 );
+		$row1        = 2 + max( (int) ceil( $seg['m1'] / 5 ), intdiv( $seg['m0'], 5 ) + 1 );
+		$classes     = 'sflt-grid-event';
+		$classes    .= $item['start'] <= $now && $now < $item['end'] ? ' is-live' : '';
+		$classes    .= $item['end'] <= $now ? ' is-past' : '';
+		$classes    .= $seg['before'] ? ' is-cont-before' : '';
+		$classes    .= $seg['after'] ? ' is-cont-after' : '';
+		$classes    .= $row1 - $row0 <= 6 ? ' is-short' : '';
+
+		$name = esc_html( $item['name'] );
+		if ( $opts['link'] && $item['url'] ) {
+			$name = '<a href="' . esc_url( $item['url'] ) . '">' . $name . '</a>';
+		}
+		$title = $when . ' ' . $item['name'] . ( $item['description'] ? "\n" . $item['description'] : '' );
+
+		$html  = '<div class="' . $classes . '" style="grid-row:' . $row0 . '/' . $row1 . ';grid-column:' . (int) $col . '"'
+			. ' data-start="' . (int) $item['start'] . '" data-end="' . (int) $item['end'] . '" title="' . esc_attr( $title ) . '">';
+		$html .= '<span class="sflt-sr">' . esc_html( $day_name ) . ', </span>';
+		$html .= '<span class="sflt-grid-when">' . esc_html( $when ) . '</span> ';
+		$html .= '<span class="sflt-grid-name">' . $name . '</span>';
+		$html .= ' <span class="sflt-badge">' . esc_html( SFLT_Client::live_label() ) . '</span>';
+		if ( $opts['show_description'] && $item['description'] ) {
+			$html .= '<span class="sflt-grid-desc">' . esc_html( $item['description'] ) . '</span>';
+		}
+		$html .= '</div>';
+		return $html;
 	}
 
 	/**

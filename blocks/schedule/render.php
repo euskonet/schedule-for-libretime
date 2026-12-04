@@ -20,6 +20,7 @@ echo SFLT_Renderer::render_schedule(
 		'show_images'      => ! empty( $attributes['showImages'] ),
 		'show_empty'       => ! empty( $attributes['showEmpty'] ),
 		'link'             => ! empty( $attributes['link'] ),
+		'weeks'            => $attributes['weeks'] ?? 2,
 	),
 	get_block_wrapper_attributes()
 );

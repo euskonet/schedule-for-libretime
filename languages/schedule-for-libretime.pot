@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 10:26+0000\n"
+"POT-Creation-Date: 2026-12-04 11:02+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,64 +21,83 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: includes/class-sflt-renderer.php:151 includes/class-sflt-rest.php:60
+#: includes/class-sflt-renderer.php:154 includes/class-sflt-rest.php:60
 #: includes/class-sflt-rest.php:99
 msgid "The programme schedule is not available right now."
 msgstr ""
 
-#: includes/class-sflt-renderer.php:210
+#: includes/class-sflt-renderer.php:207 includes/class-sflt-renderer.php:294
+msgid "Showing a cached copy: the station could not be reached."
+msgstr ""
+
+#: includes/class-sflt-renderer.php:223
 msgid "No upcoming shows."
 msgstr ""
 
 #. translators: Date format for day headings, see https://www.php.net/manual/datetime.format.php
-#: includes/class-sflt-renderer.php:246
+#: includes/class-sflt-renderer.php:259 includes/class-sflt-renderer.php:336
 msgctxt "day heading date format"
 msgid "l, F j"
 msgstr ""
 
-#: includes/class-sflt-renderer.php:257 includes/class-sflt-renderer.php:312
+#: includes/class-sflt-renderer.php:270 includes/class-sflt-renderer.php:639
 msgid "Today"
 msgstr ""
 
-#: includes/class-sflt-renderer.php:259 includes/class-sflt-renderer.php:314
+#: includes/class-sflt-renderer.php:272 includes/class-sflt-renderer.php:641
 msgid "Tomorrow"
 msgstr ""
 
-#: includes/class-sflt-renderer.php:275
+#: includes/class-sflt-renderer.php:288 includes/class-sflt-renderer.php:474
 msgid "No shows scheduled."
 msgstr ""
 
-#: includes/class-sflt-renderer.php:281
-msgid "Showing a cached copy: the station could not be reached."
+#: includes/class-sflt-renderer.php:327
+msgid "This week"
 msgstr ""
 
+#: includes/class-sflt-renderer.php:327
+msgid "Next week"
+msgstr ""
+
+#. translators: Short date format for the timetable's day headers, e.g. "Mon 30".
 #. translators: Short date format for upcoming shows, e.g. "Mon 30".
-#: includes/class-sflt-renderer.php:317
+#: includes/class-sflt-renderer.php:334 includes/class-sflt-renderer.php:644
 msgctxt "short day format"
 msgid "D j"
 msgstr ""
 
-#: includes/class-sflt-renderer.php:406 includes/class-sflt-renderer.php:410
+#: includes/class-sflt-renderer.php:411
+msgid "No schedule has been published for this week yet."
+msgstr ""
+
+#. translators: %s: city of the timezone, e.g. "Madrid".
+#: includes/class-sflt-renderer.php:486
+#, php-format
+msgid "Times are shown in %s time."
+msgstr ""
+
+#: includes/class-sflt-renderer.php:733 includes/class-sflt-renderer.php:737
 msgid "Listen live"
 msgstr ""
 
-#: includes/class-sflt-renderer.php:407
+#: includes/class-sflt-renderer.php:734
 msgid "Stop"
 msgstr ""
 
-#: includes/class-sflt-renderer.php:408
+#: includes/class-sflt-renderer.php:735
 msgid "Connecting to the live stream…"
 msgstr ""
 
-#: includes/class-sflt-renderer.php:409
+#: includes/class-sflt-renderer.php:736
 msgid "The live stream could not be played. Try again."
 msgstr ""
 
-#: includes/class-sflt-renderer.php:428
+#: includes/class-sflt-renderer.php:755
 msgid "Nothing scheduled right now"
 msgstr ""
 
-#: includes/class-sflt-renderer.php:439
+#: includes/class-sflt-renderer.php:766
 msgid "Next:"
 msgstr ""
 
@@ -278,6 +297,10 @@ msgstr ""
 msgid "Schedule attributes:"
 msgstr ""
 
+#: includes/class-sflt-settings.php:340
+msgid "for the grid also"
+msgstr ""
+
 #: includes/class-sflt-settings.php:341
 msgid "On air attributes:"
 msgstr ""
@@ -397,34 +420,42 @@ msgstr ""
 msgid "Next shows"
 msgstr ""
 
-#: blocks/schedule/index.js:37
+#: blocks/schedule/index.js:34
+msgid "Timetable (grid)"
+msgstr ""
+
+#: blocks/schedule/index.js:38
 msgid "Title"
 msgstr ""
 
-#: blocks/schedule/index.js:39
-msgid "Days"
-msgstr ""
-
 #: blocks/schedule/index.js:41
-msgid "Maximum shows (0 = no limit)"
-msgstr ""
-
-#: blocks/schedule/index.js:47
-msgid "Show end time"
+msgid "Include next week"
 msgstr ""
 
 #: blocks/schedule/index.js:48
+msgid "Days"
+msgstr ""
+
+#: blocks/schedule/index.js:50
+msgid "Maximum shows (0 = no limit)"
+msgstr ""
+
+#: blocks/schedule/index.js:56
+msgid "Show end time"
+msgstr ""
+
+#: blocks/schedule/index.js:57
 msgid "Show descriptions"
 msgstr ""
 
-#: blocks/schedule/index.js:49
+#: blocks/schedule/index.js:58
 msgid "Show images"
 msgstr ""
 
-#: blocks/schedule/index.js:51
+#: blocks/schedule/index.js:60
 msgid "Show days without shows"
 msgstr ""
 
-#: blocks/schedule/index.js:52
+#: blocks/schedule/index.js:61
 msgid "Link to the show website"
 msgstr ""

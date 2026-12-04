@@ -4,7 +4,7 @@ Tags: radio, libretime, schedule, now playing, broadcast
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,7 +16,7 @@ Type the address of your LibreTime server (for example `radio.example.com`) and 
 
 It displays:
 
-* **Programme schedule**: a list by day, a week view in columns, or a compact "next shows" list.
+* **Programme schedule**: a timetable grid (this week and next, like a TV guide), a list by day, a week view in columns, or a compact "next shows" list.
 * **On air**: the current show, the track playing (from LibreTime live info), what's next and a play button for your stream, refreshed automatically.
 
 Works with any theme: markup is plain HTML that inherits your fonts and colours. The accent colour is taken from your theme's palette when it has one (block themes), or can be set in the settings.
@@ -63,13 +63,16 @@ If your LibreTime is not reachable from your web server, open "Advanced", choose
 
 `[libretime_schedule]` attributes:
 
-* `layout`: `list` (default), `week` or `upcoming`
+* `layout`: `list` (default), `week`, `upcoming` or `grid` (timetable)
 * `days`: days to show, 1-14 (default 7)
 * `limit`: maximum number of shows (0 = no limit; `upcoming` defaults to 5)
 * `title`: optional heading
 * `show_end` (1), `show_description` (0), `show_images` (0), `show_empty` (1), `link` (1), `hide_past` (1)
 * `heading`: tag for the title, `h2`-`h6` or `p` (default `h3`)
 * `class`: extra CSS classes
+* Timetable only: `weeks` (`2` = this week and next, `1` = this week), `day_start` (`auto`, or the hour the broadcast day starts, 0–23), `timezone_note` (1)
+
+The timetable starts the broadcast day after the night gap, so a show running past midnight stays in the column of the day it started; long empty stretches are drawn compressed; in narrow spaces (phones, sidebars) it turns into a list by day.
 
 `[libretime_now]` attributes:
 
@@ -108,6 +111,10 @@ Probably: LibreTime keeps Airtime's `week-info` and `live-info` APIs. Only Libre
 4. Block editor with live preview and options.
 
 == Changelog ==
+
+= 1.3.0 =
+* New "Timetable (grid)" layout: this week and next as a time grid, like a TV guide. The broadcast day starts after the night gap so shows past midnight stay in their day, long empty stretches are compressed, today and the show on air are highlighted with a line at the current time, and narrow spaces get a list by day.
+* Optional note with the timezone the times are shown in (timetable).
 
 = 1.2.0 =
 * Shows scheduled as several consecutive blocks (e.g. "Tracks Night" 22:00–23:00, 23:00–00:00...) are listed once, spanning all their parts. Can be turned off in the settings.

@@ -9,7 +9,8 @@
 	"keywords": [ "radio", "schedule", "programme", "libretime", "parrilla" ],
 	"textdomain": "schedule-for-libretime",
 	"attributes": {
-		"layout": { "type": "string", "default": "list", "enum": [ "list", "week", "upcoming" ] },
+		"layout": { "type": "string", "default": "list", "enum": [ "list", "week", "upcoming", "grid" ] },
+		"weeks": { "type": "number", "default": 2 },
 		"days": { "type": "number", "default": 7 },
 		"limit": { "type": "number", "default": 0 },
 		"title": { "type": "string", "default": "" },
