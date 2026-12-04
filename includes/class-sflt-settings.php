@@ -35,8 +35,7 @@ class SFLT_Settings {
 			return;
 		}
 		wp_enqueue_style( 'wp-color-picker' );
-		wp_enqueue_script( 'wp-color-picker' );
-		wp_add_inline_script( 'wp-color-picker', 'jQuery(function($){$(".sflt-color").wpColorPicker();});' );
+		wp_enqueue_script( 'sflt-admin', SFLT_URL . 'assets/sflt-admin.js', array( 'jquery', 'wp-color-picker' ), SFLT_VERSION, true );
 		wp_add_inline_style(
 			'wp-color-picker',
 			'.sflt-station{display:flex;gap:16px;align-items:center;margin:12px 0}.sflt-station img{max-height:56px;max-width:160px;background:#fff;padding:4px;border:1px solid #dcdcde}'
@@ -187,7 +186,7 @@ class SFLT_Settings {
 					uksort( $counts, 'strnatcasecmp' );
 					?>
 					<input type="hidden" name="<?php echo $field( 'shows_listed' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" value="1">
-					<ul class="sflt-shows">
+					<ul class="sflt-shows" data-field-name="<?php echo esc_attr( $name . '[hidden_shows][]' ); ?>">
 						<?php foreach ( $counts as $show_name => $count ) : ?>
 							<?php
 							$by_pattern = ! in_array( $show_name, $s['hidden_shows'], true ) && SFLT_Client::is_hidden( $show_name );
@@ -208,24 +207,6 @@ class SFLT_Settings {
 							</li>
 						<?php endforeach; ?>
 					</ul>
-					<script>
-					// Unticked = hidden: keep a hidden input per hidden show in sync with the checkboxes.
-					document.querySelectorAll( '.sflt-show-toggle' ).forEach( function ( box ) {
-						box.addEventListener( 'change', function () {
-							var li = box.closest( 'li' );
-							var input = li.querySelector( 'input[type=hidden]' );
-							if ( box.checked && input ) {
-								input.remove();
-							} else if ( ! box.checked && ! input ) {
-								input = document.createElement( 'input' );
-								input.type = 'hidden';
-								input.name = <?php echo wp_json_encode( $name . '[hidden_shows][]' ); ?>;
-								input.value = box.value;
-								li.appendChild( input );
-							}
-						} );
-					} );
-					</script>
 					<table class="form-table" role="presentation">
 						<tr>
 							<th scope="row"><label for="sflt-patterns"><?php esc_html_e( 'Also hide shows named', 'schedule-for-libretime' ); ?></label></th>
