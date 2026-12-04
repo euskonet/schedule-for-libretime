@@ -4,7 +4,7 @@ Tags: radio, libretime, schedule, now playing, broadcast
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,6 +24,7 @@ Works with any theme: markup is plain HTML that inherits your fonts and colours.
 Features:
 
 * Zero-configuration: enter `radio.example.com`; https/http, station name, timezone and streams are detected.
+* Shows split into several consecutive blocks in LibreTime are listed once.
 * Hide filler blocks ("Music 03:00", jingles...) with one click, or with patterns like `Music*` for future ones.
 * Blocks ("LibreTime Schedule", "LibreTime On Air") with live preview, also usable in widget areas.
 * Shortcodes for classic themes and page builders: `[libretime_schedule]`, `[libretime_now]`.
@@ -107,6 +108,10 @@ Probably: LibreTime keeps Airtime's `week-info` and `live-info` APIs. Only Libre
 4. Block editor with live preview and options.
 
 == Changelog ==
+
+= 1.2.0 =
+* Shows scheduled as several consecutive blocks (e.g. "Tracks Night" 22:00–23:00, 23:00–00:00...) are listed once, spanning all their parts. Can be turned off in the settings.
+* The "On air" block no longer announces the next part of the show on air as the next show.
 
 = 1.1.1 =
 * Settings screen and schema.org data now load their scripts through the WordPress script APIs.

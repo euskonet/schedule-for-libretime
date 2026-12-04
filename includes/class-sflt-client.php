@@ -30,7 +30,8 @@ class SFLT_Client {
 			'station_name'  => '',     // Empty = name from LibreTime.
 			'stream_url'    => '',     // Empty = first stream announced by LibreTime.
 			'hidden_shows'  => array(), // Exact show names to hide.
-			'hide_patterns' => '',     // One wildcard pattern per line, e.g. "Musica*".
+			'hide_patterns' => '',
+			'merge_parts'   => 1,      // Join back-to-back blocks of the same show into one entry.     // One wildcard pattern per line, e.g. "Musica*".
 			'live_label'    => '',     // Text of the "On air" badge. Empty = translated default.
 			'accent'        => '',
 			'jsonld'        => 1,
@@ -242,6 +243,47 @@ class SFLT_Client {
 		}
 		$station = self::get_station();
 		return $station['name'] ? $station['name'] : get_bloginfo( 'name' );
+	}
+
+	/**
+	 * Join consecutive parts of the same show ("Tracks Night" 22:00–23:00, 23:00–00:00, ...)
+	 * into one entry spanning them all. Parts must share the name and follow each other
+	 * with at most a minute in between.
+	 *
+	 * @param array[] $items Shows sorted by start time.
+	 * @return array[]
+	 */
+	public static function merge_parts( array $items ) {
+		$out = array();
+		foreach ( $items as $item ) {
+			$last = count( $out ) - 1;
+			if ( $last >= 0
+				&& self::same_show( $out[ $last ]['name'], $item['name'] )
+				&& $out[ $last ]['end'] > $out[ $last ]['start']
+				&& $item['start'] >= $out[ $last ]['end'] - 60
+				&& $item['start'] <= $out[ $last ]['end'] + 60 ) {
+				$out[ $last ]['end'] = max( $out[ $last ]['end'], $item['end'] );
+				foreach ( array( 'description', 'url', 'image', 'genre' ) as $field ) {
+					if ( '' === $out[ $last ][ $field ] && '' !== $item[ $field ] ) {
+						$out[ $last ][ $field ] = $item[ $field ];
+					}
+				}
+				continue;
+			}
+			$out[] = $item;
+		}
+		return $out;
+	}
+
+	/**
+	 * Same show name, ignoring case and surrounding spaces.
+	 *
+	 * @param string $a Name.
+	 * @param string $b Name.
+	 * @return bool
+	 */
+	private static function same_show( $a, $b ) {
+		return 0 === strcasecmp( trim( (string) $a ), trim( (string) $b ) );
 	}
 
 	/**
@@ -478,6 +520,9 @@ class SFLT_Client {
 			return $raw;
 		}
 		$items = self::normalize_schedule( $raw['data'], self::timezone(), self::base_url() );
+		if ( self::settings()['merge_parts'] ) {
+			$items = self::merge_parts( $items );
+		}
 		if ( ! $all ) {
 			$items = array_values(
 				array_filter(
@@ -524,15 +569,21 @@ class SFLT_Client {
 		if ( $live_url ) {
 			$raw = self::fetch_json( $live_url, 30, $force );
 			if ( ! is_wp_error( $raw ) ) {
-				$live = self::normalize_live( $raw['data'], self::timezone(), self::base_url() );
-				if ( $live['show'] && ! self::is_hidden( $live['show']['name'] ) ) {
-					$result['show'] = $live['show'];
+				$live      = self::normalize_live( $raw['data'], self::timezone(), self::base_url() );
+				$live_show = $live['show'];
+				if ( $live_show && ! self::is_hidden( $live_show['name'] ) ) {
+					// The schedule entry has the times of the whole show when its parts were merged.
+					if ( ! $result['show'] || ! self::same_show( $result['show']['name'], $live_show['name'] ) ) {
+						$result['show'] = $live_show;
+					}
 				}
-				if ( $live['next'] && self::is_hidden( $live['next']['name'] ) ) {
-					$live['next'] = null;
+				$live_next = $live['next'];
+				if ( $live_next && ( self::is_hidden( $live_next['name'] )
+					|| ( $result['show'] && self::same_show( $result['show']['name'], $live_next['name'] ) && $live_next['start'] <= $result['show']['end'] ) ) ) {
+					$live_next = null; // Filler, or just the next part of the show on air.
 				}
-				if ( $live['next'] && ( ! $result['next'] || $live['next']['start'] < $result['next']['start'] ) ) {
-					$result['next'] = $live['next'];
+				if ( $live_next && ! $result['next'] ) {
+					$result['next'] = $live_next;
 				}
 				$result['track'] = $live['track'];
 				// "Gaming Room – Episode 136" during the show "Gaming Room": show just "Episode 136".

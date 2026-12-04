@@ -114,9 +114,11 @@ class SFLT_Settings {
 			// The show list was not on the form (e.g. the station was unreachable): keep what was saved.
 			$out['hidden_shows']  = $prev['hidden_shows'];
 			$out['hide_patterns'] = $prev['hide_patterns'];
+			$out['merge_parts']   = $prev['merge_parts'];
 		} else {
 			$out['hidden_shows']  = array_values( array_unique( array_filter( $hidden, 'strlen' ) ) );
 			$out['hide_patterns'] = sanitize_textarea_field( $in['hide_patterns'] ?? '' );
+			$out['merge_parts']   = empty( $in['merge_parts'] ) ? 0 : 1;
 		}
 		$out['cache_minutes'] = min( 1440, max( 1, absint( $in['cache_minutes'] ?? 10 ) ) );
 		$out['station_name']  = sanitize_text_field( $in['station_name'] ?? '' );
@@ -213,6 +215,13 @@ class SFLT_Settings {
 							<td>
 								<textarea id="sflt-patterns" class="regular-text code" rows="3" name="<?php echo $field( 'hide_patterns' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" placeholder="Music*"><?php echo esc_textarea( $s['hide_patterns'] ); ?></textarea>
 								<p class="description"><?php esc_html_e( 'One per line; * matches anything. Useful for filler blocks created in the future, e.g. “Music*” hides “Music 03:00”, “Music 04:00”...', 'schedule-for-libretime' ); ?></p>
+							</td>
+						</tr>
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Shows in several parts', 'schedule-for-libretime' ); ?></th>
+							<td>
+								<label><input type="checkbox" name="<?php echo $field( 'merge_parts' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" value="1" <?php checked( $s['merge_parts'] ); ?>> <?php esc_html_e( 'Show consecutive blocks of the same show as a single entry', 'schedule-for-libretime' ); ?></label>
+								<p class="description"><?php esc_html_e( 'For example, “Tracks Night” scheduled as 22:00–23:00, 23:00–00:00 and 00:00–01:00 is listed once as 22:00–01:00.', 'schedule-for-libretime' ); ?></p>
 							</td>
 						</tr>
 					</table>
