@@ -401,6 +401,8 @@ class SFLT_Renderer {
 				$rows[] = 'repeat(' . ( ( $k - $h ) * 12 ) . ', calc(var(' . ( $gap[ $h ] ? '--sflt-hour-gap' : '--sflt-hour' ) . ') / 12))';
 				$h      = $k;
 			}
+			$rows[]  = '.75rem'; // Room for the closing time below the last hour.
+			$end_row = 2 + $span * 12;
 
 			$last  = $days[6]['date'];
 			$label = wp_date( 'j M', $first_day->modify( '+' . ( 7 * $w ) . ' days' )->getTimestamp(), $tz ) . ' – ' . wp_date( 'j M', $last->setTime( 12, 0 )->getTimestamp(), $tz );
@@ -419,7 +421,7 @@ class SFLT_Renderer {
 				$col   = $d + 2;
 				$html .= '<div class="sflt-grid-day' . $state . '" style="grid-area:1/' . $col . '" data-start="' . (int) $day['start'] . '" data-end="' . (int) $day['end'] . '">'
 					. esc_html( wp_date( $head_format, $day['date']->setTime( 12, 0 )->getTimestamp(), $tz ) ) . '</div>';
-				$html .= '<div class="sflt-grid-col' . $state . '" style="grid-row:2/-1;grid-column:' . $col . '" data-start="' . (int) $day['start'] . '" data-end="' . (int) $day['end'] . '" aria-hidden="true"></div>';
+				$html .= '<div class="sflt-grid-col' . $state . '" style="grid-row:2/' . $end_row . ';grid-column:' . $col . '" data-start="' . (int) $day['start'] . '" data-end="' . (int) $day['end'] . '" aria-hidden="true"></div>';
 			}
 
 			$hour0 = $first_day->setTime( $start_hour, 0 )->getTimestamp();
@@ -439,6 +441,9 @@ class SFLT_Renderer {
 				$html .= '<div class="sflt-grid-line" style="grid-row:' . $row . ';grid-column:2/-1" aria-hidden="true"></div>';
 				$html .= '<div class="sflt-grid-time' . ( $gap[ $h ] ? ' is-gap' : '' ) . '" style="grid-row:' . $row . '/span 12;grid-column:1" aria-hidden="true">' . esc_html( $label ) . '</div>';
 			}
+			// Closing line and time, so it is clear where the last shows end (e.g. 02:00).
+			$html .= '<div class="sflt-grid-line is-end" style="grid-row:' . $end_row . ';grid-column:2/-1" aria-hidden="true"></div>';
+			$html .= '<div class="sflt-grid-time is-end" style="grid-row:' . $end_row . ';grid-column:1" aria-hidden="true">' . esc_html( wp_date( $time_format, $hour0 + $span * HOUR_IN_SECONDS, $tz ) ) . '</div>';
 
 			foreach ( $days as $d => $day ) {
 				$day_name = wp_date( $long_format, $day['date']->setTime( 12, 0 )->getTimestamp(), $tz );

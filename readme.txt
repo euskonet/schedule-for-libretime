@@ -4,7 +4,7 @@ Tags: radio, libretime, schedule, now playing, broadcast
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -111,6 +111,9 @@ Probably: LibreTime keeps Airtime's `week-info` and `live-info` APIs. Only Libre
 4. Block editor with live preview and options.
 
 == Changelog ==
+
+= 1.3.1 =
+* Timetable: closing line and time at the bottom, so it is clear where the last shows end.
 
 = 1.3.0 =
 * New "Timetable (grid)" layout: this week and next as a time grid, like a TV guide. The broadcast day starts after the night gap so shows past midnight stay in their day, long empty stretches are compressed, today and the show on air are highlighted with a line at the current time, and narrow spaces get a list by day.
