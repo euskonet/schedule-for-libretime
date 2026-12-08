@@ -4,7 +4,7 @@ Tags: radio, libretime, schedule, now playing, broadcast
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.2
+Stable tag: 1.3.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,29 +12,26 @@ Show your LibreTime station's programme schedule and what's on air, natively in 
 
 == Description ==
 
-Type the address of your LibreTime server (for example `radio.example.com`) and that's it: the plugin finds out the station name, logo, timezone, streams, schedule and now-playing information by itself, using LibreTime's public API.
+Turn your LibreTime station's schedule into something listeners actually use: right in your WordPress theme, no iframes.
 
-It displays:
+Type the address of your LibreTime server (for example `radio.example.com`) and you are done. Station name, timezone, streams, schedule and what is playing are picked up automatically from LibreTime's public API.
 
-* **Programme schedule**: a timetable grid (this week and next, like a TV guide), a list by day, a week view in columns, or a compact "next shows" list.
-* **On air**: the current show, the track playing (from LibreTime live info), what's next and a play button for your stream, refreshed automatically.
+= What you get =
 
-Works with any theme: markup is plain HTML that inherits your fonts and colours. The accent colour is taken from your theme's palette when it has one (block themes), or can be set in the settings.
+* **Timetable**: this week and next as a TV-guide style grid. Shows running past midnight stay in their day, empty stretches are compressed, and the show on air and the current time are highlighted. On phones it turns into a list by day.
+* **Schedule lists**: by day, a week in columns, or a compact "next shows" list for sidebars.
+* **On air**: the current show, the track playing and what comes next, with a play button for your stream.
 
-Features:
+= Made for real stations =
 
-* Zero-configuration: enter `radio.example.com`; https/http, station name, timezone and streams are detected.
-* Shows split into several consecutive blocks in LibreTime are listed once.
-* Hide filler blocks ("Music 03:00", jingles...) with one click, or with patterns like `Music*` for future ones.
-* Blocks ("LibreTime Schedule", "LibreTime On Air") with live preview, also usable in widget areas.
-* Shortcodes for classic themes and page builders: `[libretime_schedule]`, `[libretime_now]`.
-* Server-side fetching with caching: visitors never hit your LibreTime server, and if the station is down the last good copy keeps being shown.
-* Correct times for every visitor: shows are requested and displayed in one configurable timezone.
-* Compatible with full-page caches: a tiny script (no dependencies) keeps the "On air" marker current and hides finished shows.
-* schema.org `BroadcastEvent` data for search engines.
-* iCalendar feed listeners can subscribe to: `/wp-json/sflt/v1/schedule.ics`.
-* Public JSON endpoints: `/wp-json/sflt/v1/schedule` and `/wp-json/sflt/v1/now`.
-* Translations: English, Spanish (es_ES), Basque (eu).
+* Hide filler blocks ("Music 03:00", jingles...) with one click, or with a pattern such as `Music*`.
+* Shows scheduled as several consecutive blocks are listed once.
+* The same, correct times for every visitor, in the station's timezone.
+* Fast and resilient: LibreTime is queried from your server and cached. If the station is down, the last schedule keeps showing.
+* Works with any theme and with page caches, using your theme's fonts and accent colour.
+* Blocks for the block editor, and shortcodes for classic themes and page builders.
+* Extras: an iCalendar feed listeners can subscribe to, schema.org data for search engines and JSON endpoints.
+* In English, Spanish and Basque.
 
 This plugin is not affiliated with or endorsed by the LibreTime project.
 
@@ -59,9 +56,11 @@ The terms and privacy policy that apply are those of the station that runs the L
 
 If your LibreTime is not reachable from your web server, open "Advanced", choose "Custom URLs" and point it to any URL that returns LibreTime `week-info` data (for example a small proxy).
 
-== Shortcodes ==
+== Frequently Asked Questions ==
 
-`[libretime_schedule]` attributes:
+= How do I use the shortcodes? =
+
+`[libretime_schedule]` shows the schedule. Attributes:
 
 * `layout`: `list` (default), `week`, `upcoming` or `grid` (timetable)
 * `days`: days to show, 1-14 (default 7)
@@ -70,22 +69,26 @@ If your LibreTime is not reachable from your web server, open "Advanced", choose
 * `show_end` (1), `show_description` (0), `show_images` (0), `show_empty` (1), `link` (1), `hide_past` (1)
 * `heading`: tag for the title, `h2`-`h6` or `p` (default `h3`)
 * `class`: extra CSS classes
-* Timetable only: `weeks` (`2` = this week and next, `1` = this week), `day_start` (`auto`, or the hour the broadcast day starts, 0–23), `timezone_note` (1)
+* Timetable only: `weeks` (`2` = this week and next, `1` = this week), `day_start` (`auto`, or the hour the broadcast day starts, 0-23), `timezone_note` (1)
 
-The timetable starts the broadcast day after the night gap, so a show running past midnight stays in the column of the day it started; long empty stretches are drawn compressed; in narrow spaces (phones, sidebars) it turns into a list by day.
-
-`[libretime_now]` attributes:
+`[libretime_now]` shows what is on air. Attributes:
 
 * `show_track` (1), `show_next` (1), `show_image` (0), `show_player` (1)
 * `refresh`: seconds between updates, 0 = off (default 60, minimum 15)
 * `label`: replaces "On air"
 * `class`: extra CSS classes
 
-== Styling ==
+Examples: `[libretime_schedule layout="grid"]`, `[libretime_schedule layout="upcoming" limit="5"]`, `[libretime_now]`.
 
-The accent colour comes from the setting, else from your theme's palette (a colour named `primary`, `accent` or `accent-1`); text on it is white, or near-black when the accent is too light. You can also override these CSS custom properties on `.sflt`: `--sflt-accent`, `--sflt-accent-text`, `--sflt-muted`, `--sflt-line`, `--sflt-gap`. Classes worth knowing: `.sflt-item.is-live`, `.sflt-day.is-today`, `.sflt-now.is-live`.
+= How do I change the look? =
 
-== Frequently Asked Questions ==
+Everything inherits your theme's typography and colours. The accent colour (used for "Today", "On air" and the play button) is set in the settings, or taken from your theme's palette when it has one (a colour named `primary`, `accent` or `accent-1`). Text on it is white, or near-black when the accent is too light.
+
+For finer control, override these CSS custom properties on `.sflt`: `--sflt-accent`, `--sflt-accent-text`, `--sflt-muted`, `--sflt-line`, `--sflt-gap`, and for the timetable `--sflt-hour` and `--sflt-hour-gap` (height of an hour, and of a compressed hour). Useful classes: `.sflt-item.is-live`, `.sflt-grid-event.is-live`, `.sflt-day.is-today`, `.sflt-now.is-live`.
+
+= Is there an iCalendar feed or an API? =
+
+Yes. Listeners can subscribe to `/wp-json/sflt/v1/schedule.ics` in their calendar app (it can be turned off in the settings). The schedule and what is on air are also available as JSON at `/wp-json/sflt/v1/schedule` and `/wp-json/sflt/v1/now`.
 
 = The settings page says LibreTime refused the request =
 
@@ -105,12 +108,17 @@ Probably: LibreTime keeps Airtime's `week-info` and `live-info` APIs. Only Libre
 
 == Screenshots ==
 
-1. Schedule and "On air" with play button, inheriting the theme's typography.
-2. Week layout.
-3. Settings: type the server address, everything else is detected. Untick filler shows.
-4. Block editor with live preview and options.
+1. Timetable: this week and next, with the show on air and the current time highlighted.
+2. Schedule list and the "On air" block with play button, in the theme's own typography.
+3. On phones and in sidebars, the timetable turns into a list by day.
+4. Settings: type the server address and everything else is detected. Untick filler shows.
+5. Block editor with live preview and options.
 
 == Changelog ==
+
+= 1.3.3 =
+* Timetable: the "On air" badge sits next to the time, so it fits one-hour shows, and the current-time line no longer covers the show on air.
+* New icon, banner and screenshots for the plugin directory, and a shorter description.
 
 = 1.3.2 =
 * Tested with WordPress 7.2.

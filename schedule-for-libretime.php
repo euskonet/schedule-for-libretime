@@ -1,8 +1,9 @@
 <?php
 /**
  * Plugin Name:       Schedule for LibreTime
+ * Plugin URI:        https://github.com/euskonet/schedule-for-libretime
  * Description:       Show your LibreTime station's programme schedule and what's on air right now, natively in your theme: shortcodes, blocks, iCal feed and schema.org data. No iframes.
- * Version:           1.3.2
+ * Version:           1.3.3
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            euskonet
@@ -20,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SFLT_VERSION', '1.3.2' );
+define( 'SFLT_VERSION', '1.3.3' );
 define( 'SFLT_FILE', __FILE__ );
 define( 'SFLT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SFLT_URL', plugin_dir_url( __FILE__ ) );
