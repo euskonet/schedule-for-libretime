@@ -6,6 +6,8 @@ name: Release
 #      (notes from .github/release-notes/<version>.md, else readme.txt's changelog),
 #   3. deploys to WordPress.org, once the SVN_USERNAME / SVN_PASSWORD secrets exist.
 # So releasing is just: bump the version, write the notes, push.
+# Running it by hand ("Run workflow") deploys the current version to WordPress.org
+# even if its GitHub release already exists.
 on:
   workflow_run:
     workflows: [ Plugin Check ]
@@ -41,10 +43,15 @@ jobs:
             || { echo "::error::Version numbers do not match (header=$header constant=$constant stable=$stable)"; exit 1; }
           echo "version=$header" >> "$GITHUB_OUTPUT"
           if gh release view "$header" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "::notice::Release $header already exists: nothing to do."
+            echo "::notice::Release $header already exists."
             echo "new=false" >> "$GITHUB_OUTPUT"
           else
             echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || ! gh release view "$header" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Build plugin zip and notes
@@ -69,7 +76,7 @@ jobs:
       # Until the plugin is approved on WordPress.org and the SVN secrets exist, skip instead of failing.
       - name: Check SVN credentials
         id: creds
-        if: steps.version.outputs.new == 'true'
+        if: steps.version.outputs.deploy == 'true'
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
         run: |
