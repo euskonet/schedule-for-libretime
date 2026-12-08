@@ -9,7 +9,7 @@ jobs:
   plugin-check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       # Same checks the WordPress.org review team runs. Development files never reach WordPress.org.
       - uses: wordpress/plugin-check-action@v1
         with:

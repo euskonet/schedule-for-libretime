@@ -2,9 +2,9 @@
 Contributors: euskonet
 Tags: radio, libretime, schedule, now playing, broadcast
 Requires at least: 6.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -111,6 +111,9 @@ Probably: LibreTime keeps Airtime's `week-info` and `live-info` APIs. Only Libre
 4. Block editor with live preview and options.
 
 == Changelog ==
+
+= 1.3.2 =
+* Tested with WordPress 7.2.
 
 = 1.3.1 =
 * Timetable: closing line and time at the bottom, so it is clear where the last shows end.
