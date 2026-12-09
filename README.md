@@ -63,6 +63,8 @@ La parrilla empieza el día de emisión al acabar el hueco de la madrugada, así
 |---|---|---|
 | `show_track`, `show_next`, `show_image`, `show_player` | 0 / 1 | 1, 1, 0, 1 |
 | `align` | `left`, `center`, `right` | `left` |
+| `design` | vacío (estándar) o `pill` (pastilla) | |
+| `background`, `text` | colores de la pastilla, p. ej. `#1d2327` (en los bloques, se eligen en Estilos) | |
 | `refresh` | segundos entre actualizaciones (0 = nunca, mínimo 15) | 60 |
 | `label` | sustituye a «En directo» | |
 | `class` | clases CSS extra | |

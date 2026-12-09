@@ -18,6 +18,7 @@ echo SFLT_Renderer::render_now(
 		'refresh'     => $attributes['refresh'] ?? 60,
 		'label'       => $attributes['label'] ?? '',
 		'align'       => $attributes['justify'] ?? 'left',
+		'design'      => $attributes['design'] ?? 'standard',
 	),
 	get_block_wrapper_attributes()
 );

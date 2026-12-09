@@ -58,6 +58,9 @@ class SFLT_Renderer {
 			'refresh'     => 60,
 			'label'       => '',
 			'align'       => '',      // left | center | right.
+			'design'      => '',      // '' (standard) | pill.
+			'background'  => '',      // Shortcode only: background colour (blocks use the colour panel).
+			'text'        => '',      // Shortcode only: text colour.
 			'class'       => '',
 		);
 	}
@@ -107,12 +110,14 @@ class SFLT_Renderer {
 	 *
 	 * @param string $classes Classes.
 	 * @param string $wrapper Block wrapper attributes, if any.
-	 * @param array  $data    data-* attributes.
+	 * @param array  $data        data-* attributes.
+	 * @param string $extra_style Extra inline CSS.
 	 * @return string
 	 */
-	private static function open_attrs( $classes, $wrapper, array $data = array() ) {
+	private static function open_attrs( $classes, $wrapper, array $data = array(), $extra_style = '' ) {
 		$accent = SFLT_Client::accent();
 		$style  = $accent['color'] ? '--sflt-accent:' . $accent['color'] . ';--sflt-accent-text:' . $accent['text'] : '';
+		$style  = trim( $style . ( $style && $extra_style ? ';' : '' ) . $extra_style, ';' );
 		$out    = '';
 		if ( $wrapper ) {
 			// Merge our classes and style into the block wrapper attributes.
@@ -721,8 +726,21 @@ class SFLT_Renderer {
 		$data  = self::now_data();
 		$label = '' !== trim( (string) $atts['label'] ) ? $atts['label'] : SFLT_Client::live_label();
 
-		$align   = in_array( $atts['align'], array( 'center', 'right' ), true ) ? ' sflt-align-' . $atts['align'] : '';
-		$classes = trim( 'sflt sflt-now' . $align . ( $data['show'] || $data['track'] ? ' is-live' : '' ) . ' ' . self::class_list( $atts['class'] ) );
+		$align  = in_array( $atts['align'], array( 'center', 'right' ), true ) ? ' sflt-align-' . $atts['align'] : '';
+		$design = 'pill' === $atts['design'] ? ' is-pill' : '';
+		$colors = '';
+		$style  = '';
+		$bg     = sanitize_hex_color( $atts['background'] );
+		$fg     = sanitize_hex_color( $atts['text'] );
+		if ( $bg ) {
+			$colors .= ' has-background';
+			$style  .= 'background-color:' . $bg . ';';
+		}
+		if ( $fg ) {
+			$colors .= ' has-text-color';
+			$style  .= 'color:' . $fg . ';';
+		}
+		$classes = trim( 'sflt sflt-now' . $design . $align . $colors . ( $data['show'] || $data['track'] ? ' is-live' : '' ) . ' ' . self::class_list( $atts['class'] ) );
 		$attrs   = array(
 			'sflt-refresh'  => (string) $refresh,
 			'sflt-endpoint' => rest_url( 'sflt/v1/now' ),
@@ -731,7 +749,7 @@ class SFLT_Renderer {
 			'sflt-image'    => $show_image ? '1' : '0',
 		);
 
-		$html = '<div' . self::open_attrs( $classes, $wrapper, $attrs ) . ' aria-live="polite">';
+		$html = '<div' . self::open_attrs( $classes, $wrapper, $attrs, rtrim( $style, ';' ) ) . ' aria-live="polite">';
 		if ( $stream ) {
 			$html .= '<button type="button" class="sflt-play" data-sflt-stream="' . esc_url( $stream ) . '"'
 				. ( SFLT_Client::settings()['confirm_leave'] ? ' data-sflt-confirm-leave="1"' : '' )

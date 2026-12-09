@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 21:02+0000\n"
+"POT-Creation-Date: 2026-12-09 21:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,77 +21,77 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: includes/class-sflt-renderer.php:155 includes/class-sflt-rest.php:60
+#: includes/class-sflt-renderer.php:160 includes/class-sflt-rest.php:60
 #: includes/class-sflt-rest.php:99
 msgid "The programme schedule is not available right now."
 msgstr ""
 
-#: includes/class-sflt-renderer.php:208 includes/class-sflt-renderer.php:295
+#: includes/class-sflt-renderer.php:213 includes/class-sflt-renderer.php:300
 msgid "Showing a cached copy: the station could not be reached."
 msgstr ""
 
-#: includes/class-sflt-renderer.php:224
+#: includes/class-sflt-renderer.php:229
 msgid "No upcoming shows."
 msgstr ""
 
 #. translators: Date format for day headings, see https://www.php.net/manual/datetime.format.php
-#: includes/class-sflt-renderer.php:260 includes/class-sflt-renderer.php:337
+#: includes/class-sflt-renderer.php:265 includes/class-sflt-renderer.php:342
 msgctxt "day heading date format"
 msgid "l, F j"
 msgstr ""
 
-#: includes/class-sflt-renderer.php:271 includes/class-sflt-renderer.php:642
+#: includes/class-sflt-renderer.php:276 includes/class-sflt-renderer.php:647
 msgid "Today"
 msgstr ""
 
-#: includes/class-sflt-renderer.php:273 includes/class-sflt-renderer.php:644
+#: includes/class-sflt-renderer.php:278 includes/class-sflt-renderer.php:649
 msgid "Tomorrow"
 msgstr ""
 
-#: includes/class-sflt-renderer.php:289 includes/class-sflt-renderer.php:480
+#: includes/class-sflt-renderer.php:294 includes/class-sflt-renderer.php:485
 msgid "No shows scheduled."
 msgstr ""
 
-#: includes/class-sflt-renderer.php:328
+#: includes/class-sflt-renderer.php:333
 msgid "This week"
 msgstr ""
 
-#: includes/class-sflt-renderer.php:328
+#: includes/class-sflt-renderer.php:333
 msgid "Next week"
 msgstr ""
 
 #. translators: Short date format for the timetable's day headers, e.g. "Mon 30".
 #. translators: Short date format for upcoming shows, e.g. "Mon 30".
-#: includes/class-sflt-renderer.php:335 includes/class-sflt-renderer.php:647
+#: includes/class-sflt-renderer.php:340 includes/class-sflt-renderer.php:652
 msgctxt "short day format"
 msgid "D j"
 msgstr ""
 
-#: includes/class-sflt-renderer.php:414
+#: includes/class-sflt-renderer.php:419
 msgid "No schedule has been published for this week yet."
 msgstr ""
 
-#: includes/class-sflt-renderer.php:738 includes/class-sflt-renderer.php:742
+#: includes/class-sflt-renderer.php:756 includes/class-sflt-renderer.php:760
 msgid "Listen live"
 msgstr ""
 
-#: includes/class-sflt-renderer.php:739
+#: includes/class-sflt-renderer.php:757
 msgid "Stop"
 msgstr ""
 
-#: includes/class-sflt-renderer.php:740
+#: includes/class-sflt-renderer.php:758
 msgid "Connecting to the live stream…"
 msgstr ""
 
-#: includes/class-sflt-renderer.php:741
+#: includes/class-sflt-renderer.php:759
 msgid "The live stream could not be played. Try again."
 msgstr ""
 
-#: includes/class-sflt-renderer.php:760
+#: includes/class-sflt-renderer.php:778
 msgid "Nothing scheduled right now"
 msgstr ""
 
-#: includes/class-sflt-renderer.php:771
+#: includes/class-sflt-renderer.php:789
 msgid "Next:"
 msgstr ""
 
@@ -176,7 +176,7 @@ msgid "“On air” badge text"
 msgstr ""
 
 #: includes/class-sflt-settings.php:255 includes/class-sflt-client.php:408
-#: blocks/now-playing/index.js:38
+#: blocks/now-playing/index.js:47
 msgid "On air"
 msgstr ""
 
@@ -392,31 +392,47 @@ msgstr ""
 msgid "The station did not return valid JSON. Check the URL."
 msgstr ""
 
-#: blocks/now-playing/index.js:40
+#: blocks/now-playing/index.js:49
+msgid "Design"
+msgstr ""
+
+#: blocks/now-playing/index.js:52
+msgid "Standard"
+msgstr ""
+
+#: blocks/now-playing/index.js:53
+msgid "Pill"
+msgstr ""
+
+#: blocks/now-playing/index.js:55
+msgid "Set the pill colours in the block’s Styles tab (background and text)."
+msgstr ""
+
+#: blocks/now-playing/index.js:59
 msgid "Label"
 msgstr ""
 
-#: blocks/now-playing/index.js:41
+#: blocks/now-playing/index.js:60
 msgid "Leave empty to use the text set in Settings → LibreTime Schedule."
 msgstr ""
 
-#: blocks/now-playing/index.js:45
+#: blocks/now-playing/index.js:64
 msgid "Show current track"
 msgstr ""
 
-#: blocks/now-playing/index.js:46
+#: blocks/now-playing/index.js:65
 msgid "Show next show"
 msgstr ""
 
-#: blocks/now-playing/index.js:47
+#: blocks/now-playing/index.js:66
 msgid "Show image"
 msgstr ""
 
-#: blocks/now-playing/index.js:48
+#: blocks/now-playing/index.js:67
 msgid "Show play button"
 msgstr ""
 
-#: blocks/now-playing/index.js:50
+#: blocks/now-playing/index.js:69
 msgid "Refresh every (seconds, 0 = never)"
 msgstr ""
 

@@ -4,7 +4,7 @@ Tags: radio, libretime, schedule, now playing, broadcast
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ Type the address of your LibreTime server (for example `radio.example.com`) and 
 
 * **Timetable**: this week and next as a TV-guide style grid. Shows running past midnight stay in their day, empty stretches are compressed, and the show on air and the current time are highlighted. On phones it turns into a list by day.
 * **Schedule lists**: by day, a week in columns, or a compact "next shows" list for sidebars.
-* **On air**: the current show, the track playing and what comes next, with a play button for your stream.
+* **On air**: the current show, the track playing and what comes next, with a play button for your stream. As a full block or as a compact pill you can style on each page.
 
 = Made for real stations =
 
@@ -75,6 +75,7 @@ If your LibreTime is not reachable from your web server, open "Advanced", choose
 
 * `show_track` (1), `show_next` (1), `show_image` (0), `show_player` (1)
 * `align`: `left` (default), `center` or `right`
+* `design`: empty (standard) or `pill`; with a pill, `background` and `text` set its colours (e.g. `#1d2327`)
 * `refresh`: seconds between updates, 0 = off (default 60, minimum 15)
 * `label`: replaces "On air"
 * `class`: extra CSS classes
@@ -116,6 +117,10 @@ Probably: LibreTime keeps Airtime's `week-info` and `live-info` APIs. Only Libre
 5. Block editor with live preview and options.
 
 == Changelog ==
+
+= 1.6.0 =
+* New "Pill" design for the On air block: a compact capsule whose colours, font size, label, alignment and contents can be set on each block (or with `design="pill"`, `background` and `text` in the shortcode).
+* Fix: theme button styles could repaint the play button and hide the "Next week" text of the timetable.
 
 = 1.5.0 =
 * While the live stream is playing, the browser asks for confirmation before the page is closed, reloaded or left, so listeners don't cut a programme by accident. Can be turned off in the settings.

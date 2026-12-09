@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Schedule for LibreTime 1.5.0\n"
+"Project-Id-Version: Schedule for LibreTime 1.6.0\n"
 "Language: es_ES\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -12,75 +12,75 @@ msgstr ""
 msgid "Settings"
 msgstr "Ajustes"
 
-#: includes/class-sflt-renderer.php:155 includes/class-sflt-rest.php:60
+#: includes/class-sflt-renderer.php:160 includes/class-sflt-rest.php:60
 #: includes/class-sflt-rest.php:99
 msgid "The programme schedule is not available right now."
 msgstr "La programación no está disponible en este momento."
 
-#: includes/class-sflt-renderer.php:208 includes/class-sflt-renderer.php:295
+#: includes/class-sflt-renderer.php:213 includes/class-sflt-renderer.php:300
 msgid "Showing a cached copy: the station could not be reached."
 msgstr ""
 "Mostrando una copia en caché: no se ha podido contactar con la emisora."
 
-#: includes/class-sflt-renderer.php:224
+#: includes/class-sflt-renderer.php:229
 msgid "No upcoming shows."
 msgstr "No hay próximos programas."
 
-#: includes/class-sflt-renderer.php:260 includes/class-sflt-renderer.php:337
+#: includes/class-sflt-renderer.php:265 includes/class-sflt-renderer.php:342
 msgctxt "day heading date format"
 msgid "l, F j"
 msgstr "l j \\d\\e F"
 
-#: includes/class-sflt-renderer.php:271 includes/class-sflt-renderer.php:642
+#: includes/class-sflt-renderer.php:276 includes/class-sflt-renderer.php:647
 msgid "Today"
 msgstr "Hoy"
 
-#: includes/class-sflt-renderer.php:273 includes/class-sflt-renderer.php:644
+#: includes/class-sflt-renderer.php:278 includes/class-sflt-renderer.php:649
 msgid "Tomorrow"
 msgstr "Mañana"
 
-#: includes/class-sflt-renderer.php:289 includes/class-sflt-renderer.php:480
+#: includes/class-sflt-renderer.php:294 includes/class-sflt-renderer.php:485
 msgid "No shows scheduled."
 msgstr "Sin programas."
 
-#: includes/class-sflt-renderer.php:328
+#: includes/class-sflt-renderer.php:333
 msgid "This week"
 msgstr "Esta semana"
 
-#: includes/class-sflt-renderer.php:328
+#: includes/class-sflt-renderer.php:333
 msgid "Next week"
 msgstr "Semana siguiente"
 
-#: includes/class-sflt-renderer.php:335 includes/class-sflt-renderer.php:647
+#: includes/class-sflt-renderer.php:340 includes/class-sflt-renderer.php:652
 msgctxt "short day format"
 msgid "D j"
 msgstr "D j"
 
-#: includes/class-sflt-renderer.php:414
+#: includes/class-sflt-renderer.php:419
 msgid "No schedule has been published for this week yet."
 msgstr "Todavía no hay programación publicada para esta semana."
 
-#: includes/class-sflt-renderer.php:738 includes/class-sflt-renderer.php:742
+#: includes/class-sflt-renderer.php:756 includes/class-sflt-renderer.php:760
 msgid "Listen live"
 msgstr "Escuchar en directo"
 
-#: includes/class-sflt-renderer.php:739
+#: includes/class-sflt-renderer.php:757
 msgid "Stop"
 msgstr "Parar"
 
-#: includes/class-sflt-renderer.php:740
+#: includes/class-sflt-renderer.php:758
 msgid "Connecting to the live stream…"
 msgstr "Conectando con la emisión en directo…"
 
-#: includes/class-sflt-renderer.php:741
+#: includes/class-sflt-renderer.php:759
 msgid "The live stream could not be played. Try again."
 msgstr "No se ha podido reproducir la emisión en directo. Inténtalo de nuevo."
 
-#: includes/class-sflt-renderer.php:760
+#: includes/class-sflt-renderer.php:778
 msgid "Nothing scheduled right now"
 msgstr "Ahora no hay nada programado"
 
-#: includes/class-sflt-renderer.php:771
+#: includes/class-sflt-renderer.php:789
 msgid "Next:"
 msgstr "A continuación:"
 
@@ -179,7 +179,7 @@ msgid "“On air” badge text"
 msgstr "Texto de la etiqueta «En directo»"
 
 #: includes/class-sflt-settings.php:255 includes/class-sflt-client.php:408
-#: blocks/now-playing/index.js:38
+#: blocks/now-playing/index.js:47
 msgid "On air"
 msgstr "En directo"
 
@@ -408,32 +408,50 @@ msgstr "La emisora ha respondido con un error HTTP %d."
 msgid "The station did not return valid JSON. Check the URL."
 msgstr "La emisora no ha devuelto un JSON válido. Revisa la URL."
 
-#: blocks/now-playing/index.js:40
+#: blocks/now-playing/index.js:49
+msgid "Design"
+msgstr "Diseño"
+
+#: blocks/now-playing/index.js:52
+msgid "Standard"
+msgstr "Estándar"
+
+#: blocks/now-playing/index.js:53
+msgid "Pill"
+msgstr "Pastilla"
+
+#: blocks/now-playing/index.js:55
+msgid "Set the pill colours in the block’s Styles tab (background and text)."
+msgstr ""
+"Los colores de la pastilla (fondo y texto) se eligen en la pestaña Estilos "
+"del bloque."
+
+#: blocks/now-playing/index.js:59
 msgid "Label"
 msgstr "Etiqueta"
 
-#: blocks/now-playing/index.js:41
+#: blocks/now-playing/index.js:60
 msgid "Leave empty to use the text set in Settings → LibreTime Schedule."
 msgstr ""
 "Déjalo vacío para usar el texto definido en Ajustes → LibreTime Schedule."
 
-#: blocks/now-playing/index.js:45
+#: blocks/now-playing/index.js:64
 msgid "Show current track"
 msgstr "Mostrar canción actual"
 
-#: blocks/now-playing/index.js:46
+#: blocks/now-playing/index.js:65
 msgid "Show next show"
 msgstr "Mostrar siguiente programa"
 
-#: blocks/now-playing/index.js:47
+#: blocks/now-playing/index.js:66
 msgid "Show image"
 msgstr "Mostrar imagen"
 
-#: blocks/now-playing/index.js:48
+#: blocks/now-playing/index.js:67
 msgid "Show play button"
 msgstr "Mostrar botón de play"
 
-#: blocks/now-playing/index.js:50
+#: blocks/now-playing/index.js:69
 msgid "Refresh every (seconds, 0 = never)"
 msgstr "Actualizar cada (segundos, 0 = nunca)"
 

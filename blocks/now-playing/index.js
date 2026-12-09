@@ -15,9 +15,18 @@
 					props.setAttributes( o );
 				};
 			};
+			var blockProps = be.useBlockProps();
+			if ( a.design === 'pill' ) {
+				// The pill itself carries the colours (server render); keep the editor's outer wrapper clear,
+				// or it would paint a full-width rectangle behind the pill.
+				blockProps = Object.assign( {}, blockProps, {
+					className: ( blockProps.className || '' ).replace( /\bhas-[\w-]*(background|text)[\w-]*\b/g, '' ),
+					style: Object.assign( {}, blockProps.style, { background: undefined, backgroundColor: undefined, color: undefined } ),
+				} );
+			}
 			return el(
 				'div',
-				be.useBlockProps(),
+				blockProps,
 				be.JustifyContentControl &&
 					el(
 						be.BlockControls,
@@ -36,6 +45,16 @@
 					el(
 						c.PanelBody,
 						{ title: __( 'On air', 'schedule-for-libretime' ) },
+						el( c.SelectControl, {
+							label: __( 'Design', 'schedule-for-libretime' ),
+							value: a.design,
+							options: [
+								{ label: __( 'Standard', 'schedule-for-libretime' ), value: 'standard' },
+								{ label: __( 'Pill', 'schedule-for-libretime' ), value: 'pill' },
+							],
+							help: a.design === 'pill' ? __( 'Set the pill colours in the block’s Styles tab (background and text).', 'schedule-for-libretime' ) : '',
+							onChange: set( 'design' ),
+						} ),
 						el( c.TextControl, {
 							label: __( 'Label', 'schedule-for-libretime' ),
 							help: __( 'Leave empty to use the text set in Settings → LibreTime Schedule.', 'schedule-for-libretime' ),

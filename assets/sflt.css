@@ -89,27 +89,27 @@
 @media (prefers-reduced-motion: reduce) { .sflt-now.is-live .sflt-now-label::before { animation: none; } }
 @media (max-width: 600px) { .sflt-layout-week .sflt-days { grid-template-columns: 1fr; } }
 
-/* Play button. Selectors are doubled up (.sflt .sflt-play) so theme rules such as
+/* Play button. Selectors are made specific enough (.sflt.sflt-now .sflt-play) that theme rules such as
    "button:focus { background: ... }" cannot repaint it. */
-.sflt .sflt-play,
-.sflt .sflt-play:hover,
-.sflt .sflt-play:focus,
-.sflt .sflt-play:active {
+.sflt.sflt-now .sflt-play,
+.sflt.sflt-now .sflt-play:hover,
+.sflt.sflt-now .sflt-play:focus,
+.sflt.sflt-now .sflt-play:active {
 	flex: none; display: inline-flex; align-items: center; justify-content: center;
 	width: 44px; height: 44px; min-width: 0; margin: 0; padding: 0;
 	border: 0; border-radius: 50%; box-shadow: none; cursor: pointer;
 	background: var(--sflt-accent); color: var(--sflt-accent-text);
 	text-shadow: none; line-height: 1; transform: none;
 }
-.sflt .sflt-play:hover { filter: brightness(1.1); }
-.sflt .sflt-play:focus { outline: none; }
-.sflt .sflt-play:focus-visible { outline: 2px solid var(--sflt-accent); outline-offset: 2px; }
+.sflt.sflt-now .sflt-play:hover { filter: brightness(1.1); }
+.sflt.sflt-now .sflt-play:focus { outline: none; }
+.sflt.sflt-now .sflt-play:focus-visible { outline: 2px solid var(--sflt-accent); outline-offset: 2px; }
 .sflt-play svg { display: block; }
 .sflt-play .sflt-icon-stop, .sflt-play .sflt-icon-load,
 .sflt-play.is-playing .sflt-icon-play, .sflt-play.is-loading .sflt-icon-play { display: none; }
 .sflt-play.is-playing .sflt-icon-stop, .sflt-play.is-loading .sflt-icon-load { display: block; }
 .sflt-play.is-loading .sflt-icon-load { animation: sflt-spin .8s linear infinite; }
-.sflt .sflt-play.is-error { box-shadow: 0 0 0 2px var(--sflt-accent-text), 0 0 0 4px var(--sflt-accent); }
+.sflt.sflt-now .sflt-play.is-error { box-shadow: 0 0 0 2px var(--sflt-accent-text), 0 0 0 4px var(--sflt-accent); }
 @keyframes sflt-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
 	.sflt-play.is-loading .sflt-icon-load { animation: sflt-pulse 1.6s ease-in-out infinite; }
@@ -130,15 +130,15 @@
 	container-type: inline-size;
 }
 .sflt-grid-nav { display: flex; gap: .5rem; margin: 0 0 var(--sflt-gap); }
-.sflt .sflt-grid-tab,
-.sflt .sflt-grid-tab:hover,
-.sflt .sflt-grid-tab:focus {
+.sflt.sflt-schedule .sflt-grid-tab,
+.sflt.sflt-schedule .sflt-grid-tab:hover,
+.sflt.sflt-schedule .sflt-grid-tab:focus {
 	margin: 0; padding: .35em .9em; border-radius: 999px; cursor: pointer;
 	font: inherit; font-size: .875rem; font-weight: 700; line-height: 1.4; text-transform: none;
 	background: transparent; color: inherit; border: 1px solid var(--sflt-line); box-shadow: none;
 }
-.sflt .sflt-grid-tab[aria-pressed="true"] { background: var(--sflt-accent); border-color: var(--sflt-accent); color: var(--sflt-accent-text); }
-.sflt .sflt-grid-tab:focus-visible { outline: 2px solid var(--sflt-accent); outline-offset: 2px; }
+.sflt.sflt-schedule .sflt-grid-tab[aria-pressed="true"] { background: var(--sflt-accent); border-color: var(--sflt-accent); color: var(--sflt-accent-text); }
+.sflt.sflt-schedule .sflt-grid-tab:focus-visible { outline: 2px solid var(--sflt-accent); outline-offset: 2px; }
 
 .sflt-grid {
 	position: relative; display: grid;
@@ -215,3 +215,35 @@
 }
 /* Block editor preview (no front-end script there): show only the current week. */
 .editor-styles-wrapper .sflt-grid-week + .sflt-grid-week { display: none; }
+
+/* "Pill" design of the On air block: a compact capsule. Its background and text colours come
+   from the block's colour settings (or the shortcode's background/text), else the accent.
+   Sizes are in em, so the block's font size scales the whole pill. */
+.sflt-now.is-pill {
+	display: flex; width: fit-content; max-width: 100%;
+	gap: .6em; padding: .3em 1.1em .3em .3em; border-radius: 999px;
+	line-height: 1.3; font-size: 1em;
+}
+.sflt-now.is-pill:not(.has-background) { background: var(--sflt-accent); }
+.sflt-now.is-pill:not(.has-text-color) { color: var(--sflt-accent-text); }
+.sflt-now.is-pill.sflt-align-center { margin-left: auto; margin-right: auto; }
+.sflt-now.is-pill.sflt-align-right { margin-left: auto; margin-right: 0; }
+.sflt-now.is-pill .sflt-now-image { width: 2.4em; height: 2.4em; border-radius: 50%; }
+.sflt-now.is-pill .sflt-now-body { min-width: 0; }
+.sflt-now.is-pill .sflt-now-label {
+	padding: 0; margin-right: .5em; background: none; color: inherit; font-size: .72em; opacity: .9;
+}
+.sflt-now.is-pill.is-live .sflt-now-label { background: none; }
+.sflt-now.is-pill .sflt-now-show a { color: inherit; }
+.sflt-now.is-pill .sflt-now-track::before { color: inherit; opacity: .7; }
+.sflt-now.is-pill .sflt-now-next { color: inherit; opacity: .8; font-size: .8em; margin-top: 0; }
+.sflt.sflt-now.is-pill .sflt-play,
+.sflt.sflt-now.is-pill .sflt-play:hover,
+.sflt.sflt-now.is-pill .sflt-play:focus,
+.sflt.sflt-now.is-pill .sflt-play:active {
+	width: 2.4em; height: 2.4em; color: inherit;
+	background: color-mix(in srgb, currentColor 22%, transparent);
+}
+.sflt-now.is-pill .sflt-play svg { width: 1.2em; height: 1.2em; }
+.sflt.sflt-now.is-pill .sflt-play:focus-visible { outline-color: currentColor; }
+.sflt.sflt-now.is-pill .sflt-play.is-error { box-shadow: 0 0 0 2px currentColor; }

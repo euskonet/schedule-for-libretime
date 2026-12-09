@@ -15,7 +15,8 @@
 		"showPlayer": { "type": "boolean", "default": true },
 		"refresh": { "type": "number", "default": 60 },
 		"label": { "type": "string", "default": "" },
-		"justify": { "type": "string", "default": "left", "enum": [ "left", "center", "right" ] }
+		"justify": { "type": "string", "default": "left", "enum": [ "left", "center", "right" ] },
+		"design": { "type": "string", "default": "standard", "enum": [ "standard", "pill" ] }
 	},
 	"supports": {
 		"html": false,
