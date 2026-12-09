@@ -4,7 +4,7 @@ Tags: radio, libretime, schedule, now playing, broadcast
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,9 @@ Probably: LibreTime keeps Airtime's `week-info` and `live-info` APIs. Only Libre
 5. Block editor with live preview and options.
 
 == Changelog ==
+
+= 1.5.0 =
+* While the live stream is playing, the browser asks for confirmation before the page is closed, reloaded or left, so listeners don't cut a programme by accident. Can be turned off in the settings.
 
 = 1.4.0 =
 * The note under the timetable can be customised in the settings (e.g. "Times in Bilbao").

@@ -37,6 +37,7 @@ class SFLT_Client {
 			'accent'        => '',
 			'jsonld'        => 1,
 			'ics'           => 1,
+			'confirm_leave' => 1,      // Ask before leaving the page while the stream is playing.
 		);
 	}
 

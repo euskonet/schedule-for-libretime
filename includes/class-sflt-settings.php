@@ -127,6 +127,7 @@ class SFLT_Settings {
 		$out['accent']        = (string) sanitize_hex_color( $in['accent'] ?? '' );
 		$out['jsonld']        = empty( $in['jsonld'] ) ? 0 : 1;
 		$out['ics']           = empty( $in['ics'] ) ? 0 : 1;
+		$out['confirm_leave'] = empty( $in['confirm_leave'] ) ? 0 : 1;
 
 		return $out;
 	}
@@ -284,7 +285,8 @@ class SFLT_Settings {
 						<th scope="row"><?php esc_html_e( 'Extras', 'schedule-for-libretime' ); ?></th>
 						<td>
 							<label><input type="checkbox" name="<?php echo $field( 'jsonld' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" value="1" <?php checked( $s['jsonld'] ); ?>> <?php esc_html_e( 'Add schema.org data so search engines understand the schedule', 'schedule-for-libretime' ); ?></label><br>
-							<label><input type="checkbox" name="<?php echo $field( 'ics' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" value="1" <?php checked( $s['ics'] ); ?>> <?php esc_html_e( 'Publish an iCalendar feed listeners can subscribe to', 'schedule-for-libretime' ); ?></label>
+							<label><input type="checkbox" name="<?php echo $field( 'ics' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" value="1" <?php checked( $s['ics'] ); ?>> <?php esc_html_e( 'Publish an iCalendar feed listeners can subscribe to', 'schedule-for-libretime' ); ?></label><br>
+							<label><input type="checkbox" name="<?php echo $field( 'confirm_leave' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" value="1" <?php checked( $s['confirm_leave'] ); ?>> <?php esc_html_e( 'Ask for confirmation before leaving or closing the page while the live stream is playing', 'schedule-for-libretime' ); ?></label>
 						</td>
 					</tr>
 				</table>

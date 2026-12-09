@@ -734,6 +734,7 @@ class SFLT_Renderer {
 		$html = '<div' . self::open_attrs( $classes, $wrapper, $attrs ) . ' aria-live="polite">';
 		if ( $stream ) {
 			$html .= '<button type="button" class="sflt-play" data-sflt-stream="' . esc_url( $stream ) . '"'
+				. ( SFLT_Client::settings()['confirm_leave'] ? ' data-sflt-confirm-leave="1"' : '' )
 				. ' data-label-play="' . esc_attr__( 'Listen live', 'schedule-for-libretime' ) . '"'
 				. ' data-label-pause="' . esc_attr__( 'Stop', 'schedule-for-libretime' ) . '"'
 				. ' data-label-loading="' . esc_attr__( 'Connecting to the live stream…', 'schedule-for-libretime' ) . '"'

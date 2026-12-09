@@ -271,7 +271,21 @@
 		}, 20000 );
 	}
 
+	// While the stream plays (or is connecting), ask before the page is closed, reloaded or left:
+	// leaving would cut the programme the visitor is listening to. Browsers show their own message.
+	var confirmLeave = false;
+	window.addEventListener( 'beforeunload', function ( event ) {
+		if ( confirmLeave && current && audio && ! audio.paused ) {
+			event.preventDefault();
+			event.returnValue = ''; // Older browsers need this to show the prompt.
+			return '';
+		}
+	} );
+
 	function initPlayer( btn ) {
+		if ( btn.getAttribute( 'data-sflt-confirm-leave' ) === '1' ) {
+			confirmLeave = true;
+		}
 		btn.addEventListener( 'click', function () {
 			var url = btn.getAttribute( 'data-sflt-stream' );
 			if ( current === url ) {

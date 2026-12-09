@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 20:55+0000\n"
+"POT-Creation-Date: 2026-12-09 21:02+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -71,305 +71,311 @@ msgstr ""
 msgid "No schedule has been published for this week yet."
 msgstr ""
 
-#: includes/class-sflt-renderer.php:737 includes/class-sflt-renderer.php:741
+#: includes/class-sflt-renderer.php:738 includes/class-sflt-renderer.php:742
 msgid "Listen live"
 msgstr ""
 
-#: includes/class-sflt-renderer.php:738
+#: includes/class-sflt-renderer.php:739
 msgid "Stop"
 msgstr ""
 
-#: includes/class-sflt-renderer.php:739
+#: includes/class-sflt-renderer.php:740
 msgid "Connecting to the live stream…"
 msgstr ""
 
-#: includes/class-sflt-renderer.php:740
+#: includes/class-sflt-renderer.php:741
 msgid "The live stream could not be played. Try again."
 msgstr ""
 
-#: includes/class-sflt-renderer.php:759
+#: includes/class-sflt-renderer.php:760
 msgid "Nothing scheduled right now"
 msgstr ""
 
-#: includes/class-sflt-renderer.php:770
+#: includes/class-sflt-renderer.php:771
 msgid "Next:"
 msgstr ""
 
 #: includes/class-sflt-settings.php:52 includes/class-sflt-settings.php:53
-#: includes/class-sflt-settings.php:161
+#: includes/class-sflt-settings.php:162
 msgid "LibreTime Schedule"
 msgstr ""
 
-#: includes/class-sflt-settings.php:168
+#: includes/class-sflt-settings.php:169
 msgid "LibreTime server"
 msgstr ""
 
-#: includes/class-sflt-settings.php:171
+#: includes/class-sflt-settings.php:172
 msgid ""
 "Just the address of your LibreTime, e.g. radio.example.com. Name, logo, "
 "timezone, streams and schedule are picked up automatically."
 msgstr ""
 
-#: includes/class-sflt-settings.php:179
+#: includes/class-sflt-settings.php:180
 msgid "Shows"
 msgstr ""
 
-#: includes/class-sflt-settings.php:180
+#: includes/class-sflt-settings.php:181
 msgid ""
 "Untick filler blocks (automated music, jingles...) to keep them out of the "
 "schedule and the “Next” line."
 msgstr ""
 
-#: includes/class-sflt-settings.php:204
+#: includes/class-sflt-settings.php:205
 msgid "hidden by pattern"
 msgstr ""
 
-#: includes/class-sflt-settings.php:215
+#: includes/class-sflt-settings.php:216
 msgid "Also hide shows named"
 msgstr ""
 
-#: includes/class-sflt-settings.php:218
+#: includes/class-sflt-settings.php:219
 msgid ""
 "One per line; * matches anything. Useful for filler blocks created in the "
 "future, e.g. “Music*” hides “Music 03:00”, “Music 04:00”..."
 msgstr ""
 
-#: includes/class-sflt-settings.php:222
+#: includes/class-sflt-settings.php:223
 msgid "Shows in several parts"
 msgstr ""
 
-#: includes/class-sflt-settings.php:224
+#: includes/class-sflt-settings.php:225
 msgid "Show consecutive blocks of the same show as a single entry"
 msgstr ""
 
-#: includes/class-sflt-settings.php:225
+#: includes/class-sflt-settings.php:226
 msgid ""
 "For example, “Tracks Night” scheduled as 22:00–23:00, 23:00–00:00 and 00:00–"
 "01:00 is listed once as 22:00–01:00."
 msgstr ""
 
-#: includes/class-sflt-settings.php:231
+#: includes/class-sflt-settings.php:232
 msgid "Display"
 msgstr ""
 
-#: includes/class-sflt-settings.php:234
+#: includes/class-sflt-settings.php:235
 msgid "Station name"
 msgstr ""
 
-#: includes/class-sflt-settings.php:238
+#: includes/class-sflt-settings.php:239
 msgid "Stream for the play button"
 msgstr ""
 
-#: includes/class-sflt-settings.php:242
+#: includes/class-sflt-settings.php:243
 msgid "Leave empty to use the main stream announced by LibreTime."
 msgstr ""
 
-#: includes/class-sflt-settings.php:247
+#: includes/class-sflt-settings.php:248
 msgid ""
 "This stream uses http:// but your site uses https://, so browsers will block "
 "it. Enter an https:// address for the same stream (for example through a "
 "proxy)."
 msgstr ""
 
-#: includes/class-sflt-settings.php:252
+#: includes/class-sflt-settings.php:253
 msgid "“On air” badge text"
 msgstr ""
 
-#: includes/class-sflt-settings.php:254 includes/class-sflt-client.php:407
+#: includes/class-sflt-settings.php:255 includes/class-sflt-client.php:408
 #: blocks/now-playing/index.js:38
 msgid "On air"
 msgstr ""
 
-#: includes/class-sflt-settings.php:255
+#: includes/class-sflt-settings.php:256
 msgid ""
 "Shown on the show that is on air and in the “On air” block, e.g. “Live”, "
 "“Now playing”, “Zuzenean”. Leave empty for the default. A label set on an "
 "individual block takes precedence."
 msgstr ""
 
-#: includes/class-sflt-settings.php:259
+#: includes/class-sflt-settings.php:260
 msgid "Timetable time note"
 msgstr ""
 
-#: includes/class-sflt-settings.php:262
+#: includes/class-sflt-settings.php:263
 msgid ""
 "Shown under the timetable, e.g. “Times in Bilbao”. Leave empty for the "
 "default shown in grey."
 msgstr ""
 
-#: includes/class-sflt-settings.php:266
+#: includes/class-sflt-settings.php:267
 msgid "Accent colour"
 msgstr ""
 
-#: includes/class-sflt-settings.php:271
+#: includes/class-sflt-settings.php:272
 msgid ""
 "Used for “Today”, “On air” and the play button. Everything else inherits "
 "your theme."
 msgstr ""
 
 #. translators: %s: hex colour code.
-#: includes/class-sflt-settings.php:275
+#: includes/class-sflt-settings.php:276
 #, php-format
 msgid "Leave empty to use your theme’s accent colour (%s)."
 msgstr ""
 
-#: includes/class-sflt-settings.php:277
+#: includes/class-sflt-settings.php:278
 msgid ""
 "Your theme does not publish an accent colour, so pick one here to match it "
 "(leave empty for the plugin’s red)."
 msgstr ""
 
-#: includes/class-sflt-settings.php:284
+#: includes/class-sflt-settings.php:285
 msgid "Extras"
 msgstr ""
 
-#: includes/class-sflt-settings.php:286
+#: includes/class-sflt-settings.php:287
 msgid "Add schema.org data so search engines understand the schedule"
 msgstr ""
 
-#: includes/class-sflt-settings.php:287
+#: includes/class-sflt-settings.php:288
 msgid "Publish an iCalendar feed listeners can subscribe to"
 msgstr ""
 
-#: includes/class-sflt-settings.php:293
+#: includes/class-sflt-settings.php:289
+msgid ""
+"Ask for confirmation before leaving or closing the page while the live "
+"stream is playing"
+msgstr ""
+
+#: includes/class-sflt-settings.php:295
 msgid "Advanced"
 msgstr ""
 
-#: includes/class-sflt-settings.php:296 includes/class-sflt-settings.php:400
+#: includes/class-sflt-settings.php:298 includes/class-sflt-settings.php:402
 msgid "Timezone"
 msgstr ""
 
 #. translators: %s: timezone name.
-#: includes/class-sflt-settings.php:302
+#: includes/class-sflt-settings.php:304
 #, php-format
 msgid "Station timezone (%s)"
 msgstr ""
 
 #. translators: %s: site timezone.
-#: includes/class-sflt-settings.php:308
+#: includes/class-sflt-settings.php:310
 #, php-format
 msgid "Site timezone (%s)"
 msgstr ""
 
-#: includes/class-sflt-settings.php:313
+#: includes/class-sflt-settings.php:315
 msgid ""
 "Times are requested from LibreTime and shown in this timezone, whatever the "
 "visitor’s timezone."
 msgstr ""
 
-#: includes/class-sflt-settings.php:317
+#: includes/class-sflt-settings.php:319
 msgid "Cache"
 msgstr ""
 
-#: includes/class-sflt-settings.php:319
+#: includes/class-sflt-settings.php:321
 msgid "minutes"
 msgstr ""
 
-#: includes/class-sflt-settings.php:323
+#: includes/class-sflt-settings.php:325
 msgid "Source"
 msgstr ""
 
-#: includes/class-sflt-settings.php:326
+#: includes/class-sflt-settings.php:328
 msgid "LibreTime server (recommended)"
 msgstr ""
 
-#: includes/class-sflt-settings.php:327
+#: includes/class-sflt-settings.php:329
 msgid ""
 "Custom URLs (when LibreTime is not reachable from this server: a proxy or "
 "cache that returns LibreTime data)"
 msgstr ""
 
-#: includes/class-sflt-settings.php:332
+#: includes/class-sflt-settings.php:334
 msgid "Custom schedule URL"
 msgstr ""
 
-#: includes/class-sflt-settings.php:336
+#: includes/class-sflt-settings.php:338
 msgid "Custom live info URL"
 msgstr ""
 
-#: includes/class-sflt-settings.php:345
+#: includes/class-sflt-settings.php:347
 msgid "How to use it"
 msgstr ""
 
-#: includes/class-sflt-settings.php:346
+#: includes/class-sflt-settings.php:348
 msgid ""
 "In the block editor, add the “LibreTime Schedule” or “LibreTime On Air” "
 "blocks (they also work in widget areas). Anywhere else, use the shortcodes:"
 msgstr ""
 
-#: includes/class-sflt-settings.php:348
+#: includes/class-sflt-settings.php:350
 msgid "Schedule attributes:"
 msgstr ""
 
-#: includes/class-sflt-settings.php:348
+#: includes/class-sflt-settings.php:350
 msgid "for the grid also"
 msgstr ""
 
-#: includes/class-sflt-settings.php:349
+#: includes/class-sflt-settings.php:351
 msgid "On air attributes:"
 msgstr ""
 
-#: includes/class-sflt-settings.php:349
+#: includes/class-sflt-settings.php:351
 msgid "seconds, 0 = off"
 msgstr ""
 
-#: includes/class-sflt-settings.php:351
+#: includes/class-sflt-settings.php:353
 msgid "iCalendar feed:"
 msgstr ""
 
-#: includes/class-sflt-settings.php:395
+#: includes/class-sflt-settings.php:397
 msgid "Station"
 msgstr ""
 
-#: includes/class-sflt-settings.php:398
+#: includes/class-sflt-settings.php:400
 msgid "Server"
 msgstr ""
 
-#: includes/class-sflt-settings.php:401 blocks/schedule/index.js:26
+#: includes/class-sflt-settings.php:403 blocks/schedule/index.js:26
 msgid "Schedule"
 msgstr ""
 
 #. translators: 1: number of shows, 2: date and time.
-#: includes/class-sflt-settings.php:404
+#: includes/class-sflt-settings.php:406
 #, php-format
 msgid "%1$d upcoming shows (last update: %2$s)"
 msgstr ""
 
-#: includes/class-sflt-settings.php:409
+#: includes/class-sflt-settings.php:411
 msgid "the station could not be reached; showing the last copy received."
 msgstr ""
 
-#: includes/class-sflt-settings.php:417
+#: includes/class-sflt-settings.php:419
 msgid "Next"
 msgstr ""
 
-#: includes/class-sflt-settings.php:419
+#: includes/class-sflt-settings.php:421
 msgid "Now playing"
 msgstr ""
 
-#: includes/class-sflt-settings.php:419
+#: includes/class-sflt-settings.php:421
 msgid "available"
 msgstr ""
 
-#: includes/class-sflt-settings.php:419
+#: includes/class-sflt-settings.php:421
 msgid "not available (only the scheduled show will be shown)"
 msgstr ""
 
-#: includes/class-sflt-settings.php:425
+#: includes/class-sflt-settings.php:427
 msgid "Streams"
 msgstr ""
 
 #. translators: %s: city of the timezone, e.g. "Madrid".
-#: includes/class-sflt-client.php:397
+#: includes/class-sflt-client.php:398
 #, php-format
 msgid "Times are shown in %s time."
 msgstr ""
 
-#: includes/class-sflt-client.php:532
+#: includes/class-sflt-client.php:533
 msgid "The LibreTime station is not configured yet."
 msgstr ""
 
-#: includes/class-sflt-client.php:663
+#: includes/class-sflt-client.php:664
 msgid ""
 "LibreTime refused the request. In LibreTime, go to Settings → General and "
 "enable public access to the schedule (“Public LibreTime API” / “Allow remote "
@@ -377,12 +383,12 @@ msgid ""
 msgstr ""
 
 #. translators: %d: HTTP status code.
-#: includes/class-sflt-client.php:666
+#: includes/class-sflt-client.php:667
 #, php-format
 msgid "The station answered with HTTP error %d."
 msgstr ""
 
-#: includes/class-sflt-client.php:668
+#: includes/class-sflt-client.php:669
 msgid "The station did not return valid JSON. Check the URL."
 msgstr ""
 
