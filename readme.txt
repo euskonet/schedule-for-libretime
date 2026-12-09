@@ -4,7 +4,7 @@ Tags: radio, libretime, schedule, now playing, broadcast
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.3
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,6 +74,7 @@ If your LibreTime is not reachable from your web server, open "Advanced", choose
 `[libretime_now]` shows what is on air. Attributes:
 
 * `show_track` (1), `show_next` (1), `show_image` (0), `show_player` (1)
+* `align`: `left` (default), `center` or `right`
 * `refresh`: seconds between updates, 0 = off (default 60, minimum 15)
 * `label`: replaces "On air"
 * `class`: extra CSS classes
@@ -115,6 +116,10 @@ Probably: LibreTime keeps Airtime's `week-info` and `live-info` APIs. Only Libre
 5. Block editor with live preview and options.
 
 == Changelog ==
+
+= 1.4.0 =
+* The note under the timetable can be customised in the settings (e.g. "Times in Bilbao").
+* The "On air" block can be aligned left, centre or right from the block toolbar (or with `align` in the shortcode).
 
 = 1.3.3 =
 * Timetable: the "On air" badge sits next to the time, so it fits one-hour shows, and the current-time line no longer covers the show on air.

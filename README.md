@@ -55,13 +55,14 @@ Basta con escribir la dirección del servidor LibreTime (por ejemplo `radio.exam
 | `class` | clases CSS extra | |
 | `weeks` (parrilla) | `2` = esta semana y la siguiente, `1` = solo esta | 2 |
 | `day_start` (parrilla) | `auto` o la hora a la que empieza el día de emisión (0–23) | `auto` |
-| `timezone_note` (parrilla) | 0 / 1: indicar la zona horaria debajo | 1 |
+| `timezone_note` (parrilla) | 0 / 1: mostrar la nota de horario debajo (el texto se cambia en los ajustes) | 1 |
 
 La parrilla empieza el día de emisión al acabar el hueco de la madrugada, así que un programa que pasa de medianoche se queda en la columna del día en que empezó. Los tramos largos sin programas se dibujan comprimidos, y en espacios estrechos (móvil, barra lateral) se convierte en una lista por días. La altura de cada hora se puede ajustar con las variables CSS `--sflt-hour` y `--sflt-hour-gap`.
 
 | `[libretime_now]` | Valores | Por defecto |
 |---|---|---|
 | `show_track`, `show_next`, `show_image`, `show_player` | 0 / 1 | 1, 1, 0, 1 |
+| `align` | `left`, `center`, `right` | `left` |
 | `refresh` | segundos entre actualizaciones (0 = nunca, mínimo 15) | 60 |
 | `label` | sustituye a «En directo» | |
 | `class` | clases CSS extra | |

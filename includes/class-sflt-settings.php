@@ -123,6 +123,7 @@ class SFLT_Settings {
 		$out['cache_minutes'] = min( 1440, max( 1, absint( $in['cache_minutes'] ?? 10 ) ) );
 		$out['station_name']  = sanitize_text_field( $in['station_name'] ?? '' );
 		$out['live_label']    = sanitize_text_field( $in['live_label'] ?? '' );
+		$out['tz_note']       = sanitize_text_field( $in['tz_note'] ?? '' );
 		$out['accent']        = (string) sanitize_hex_color( $in['accent'] ?? '' );
 		$out['jsonld']        = empty( $in['jsonld'] ) ? 0 : 1;
 		$out['ics']           = empty( $in['ics'] ) ? 0 : 1;
@@ -255,6 +256,13 @@ class SFLT_Settings {
 						</td>
 					</tr>
 					<tr>
+						<th scope="row"><label for="sflt-tz-note"><?php esc_html_e( 'Timetable time note', 'schedule-for-libretime' ); ?></label></th>
+						<td>
+							<input type="text" id="sflt-tz-note" class="regular-text" maxlength="120" name="<?php echo $field( 'tz_note' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" value="<?php echo esc_attr( $s['tz_note'] ); ?>" placeholder="<?php echo esc_attr( SFLT_Client::timezone_note( true ) ); ?>">
+							<p class="description"><?php esc_html_e( 'Shown under the timetable, e.g. “Times in Bilbao”. Leave empty for the default shown in grey.', 'schedule-for-libretime' ); ?></p>
+						</td>
+					</tr>
+					<tr>
 						<th scope="row"><label for="sflt-accent"><?php esc_html_e( 'Accent colour', 'schedule-for-libretime' ); ?></label></th>
 						<td>
 							<?php $theme_accent = SFLT_Client::theme_accent(); ?>
@@ -338,7 +346,7 @@ class SFLT_Settings {
 			<p><?php esc_html_e( 'In the block editor, add the “LibreTime Schedule” or “LibreTime On Air” blocks (they also work in widget areas). Anywhere else, use the shortcodes:', 'schedule-for-libretime' ); ?></p>
 			<p><code>[libretime_schedule]</code> <code>[libretime_schedule layout="upcoming" limit="5"]</code> <code>[libretime_schedule layout="week" days="7" show_description="1"]</code> <code>[libretime_schedule layout="grid"]</code> <code>[libretime_now]</code></p>
 			<p><?php esc_html_e( 'Schedule attributes:', 'schedule-for-libretime' ); ?> <code>layout</code> (list, week, upcoming, grid), <code>days</code> (1–14), <code>limit</code>, <code>title</code>, <code>show_end</code>, <code>show_description</code>, <code>show_images</code>, <code>show_empty</code>, <code>link</code>, <code>hide_past</code>, <code>heading</code>, <code>class</code>; <?php esc_html_e( 'for the grid also', 'schedule-for-libretime' ); ?> <code>weeks</code> (1, 2), <code>day_start</code> (auto, 0–23), <code>timezone_note</code>.<br>
-			<?php esc_html_e( 'On air attributes:', 'schedule-for-libretime' ); ?> <code>show_track</code>, <code>show_next</code>, <code>show_image</code>, <code>show_player</code>, <code>refresh</code> (<?php esc_html_e( 'seconds, 0 = off', 'schedule-for-libretime' ); ?>), <code>label</code>, <code>class</code>.</p>
+			<?php esc_html_e( 'On air attributes:', 'schedule-for-libretime' ); ?> <code>show_track</code>, <code>show_next</code>, <code>show_image</code>, <code>show_player</code>, <code>align</code> (left, center, right), <code>refresh</code> (<?php esc_html_e( 'seconds, 0 = off', 'schedule-for-libretime' ); ?>), <code>label</code>, <code>class</code>.</p>
 			<?php if ( $s['ics'] ) : ?>
 				<p><?php esc_html_e( 'iCalendar feed:', 'schedule-for-libretime' ); ?> <a href="<?php echo esc_url( rest_url( 'sflt/v1/schedule.ics' ) ); ?>"><code><?php echo esc_html( rest_url( 'sflt/v1/schedule.ics' ) ); ?></code></a></p>
 			<?php endif; ?>

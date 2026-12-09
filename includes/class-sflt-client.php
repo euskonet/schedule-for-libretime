@@ -33,6 +33,7 @@ class SFLT_Client {
 			'hide_patterns' => '',
 			'merge_parts'   => 1,      // Join back-to-back blocks of the same show into one entry.     // One wildcard pattern per line, e.g. "Musica*".
 			'live_label'    => '',     // Text of the "On air" badge. Empty = translated default.
+			'tz_note'       => '',     // Text under the timetable. Empty = default ("Times are shown in <city> time.").
 			'accent'        => '',
 			'jsonld'        => 1,
 			'ics'           => 1,
@@ -378,6 +379,22 @@ class SFLT_Client {
 		}
 		$with_white = 1.05 / ( $lum + 0.05 );
 		return $with_white >= 3 ? '#fff' : '#111';
+	}
+
+	/**
+	 * Note under the timetable: the setting, else "Times are shown in <city> time."
+	 *
+	 * @param bool $default_only Ignore the setting (for the settings placeholder).
+	 * @return string
+	 */
+	public static function timezone_note( $default_only = false ) {
+		$custom = trim( (string) self::settings()['tz_note'] );
+		if ( '' !== $custom && ! $default_only ) {
+			return $custom;
+		}
+		$city = str_replace( '_', ' ', substr( strrchr( '/' . self::timezone()->getName(), '/' ), 1 ) );
+		/* translators: %s: city of the timezone, e.g. "Madrid". */
+		return sprintf( __( 'Times are shown in %s time.', 'schedule-for-libretime' ), $city );
 	}
 
 	/**

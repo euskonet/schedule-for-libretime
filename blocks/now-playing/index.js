@@ -18,6 +18,18 @@
 			return el(
 				'div',
 				be.useBlockProps(),
+				be.JustifyContentControl &&
+					el(
+						be.BlockControls,
+						{ group: 'block' },
+						el( be.JustifyContentControl, {
+							allowedControls: [ 'left', 'center', 'right' ],
+							value: a.justify,
+							onChange: function ( v ) {
+								props.setAttributes( { justify: v || 'left' } );
+							},
+						} )
+					),
 				el(
 					be.InspectorControls,
 					null,

@@ -82,6 +82,8 @@
 .sflt-now-show:empty + .sflt-now-track::before { content: none; }
 .sflt-now-next { display: block; font-size: .875em; color: var(--sflt-muted); margin-top: .15em; }
 .sflt-now-next-time { font-variant-numeric: tabular-nums; }
+.sflt-now.sflt-align-center { justify-content: center; text-align: center; }
+.sflt-now.sflt-align-right { justify-content: flex-end; text-align: right; }
 
 @keyframes sflt-pulse { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .sflt-now.is-live .sflt-now-label::before { animation: none; } }

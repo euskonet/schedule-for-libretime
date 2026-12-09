@@ -14,7 +14,8 @@
 		"showImage": { "type": "boolean", "default": false },
 		"showPlayer": { "type": "boolean", "default": true },
 		"refresh": { "type": "number", "default": 60 },
-		"label": { "type": "string", "default": "" }
+		"label": { "type": "string", "default": "" },
+		"justify": { "type": "string", "default": "left", "enum": [ "left", "center", "right" ] }
 	},
 	"supports": {
 		"html": false,

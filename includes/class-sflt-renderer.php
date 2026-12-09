@@ -57,6 +57,7 @@ class SFLT_Renderer {
 			'show_player' => 1,
 			'refresh'     => 60,
 			'label'       => '',
+			'align'       => '',      // left | center | right.
 			'class'       => '',
 		);
 	}
@@ -485,11 +486,7 @@ class SFLT_Renderer {
 		}
 
 		if ( self::bool( $atts['timezone_note'] ) ) {
-			$city  = str_replace( '_', ' ', substr( strrchr( '/' . $tz->getName(), '/' ), 1 ) );
-			$html .= '<p class="sflt-grid-tz">' . esc_html(
-				/* translators: %s: city of the timezone, e.g. "Madrid". */
-				sprintf( __( 'Times are shown in %s time.', 'schedule-for-libretime' ), $city )
-			) . '</p>';
+			$html .= '<p class="sflt-grid-tz">' . esc_html( SFLT_Client::timezone_note() ) . '</p>';
 		}
 
 		return $html;
@@ -724,7 +721,8 @@ class SFLT_Renderer {
 		$data  = self::now_data();
 		$label = '' !== trim( (string) $atts['label'] ) ? $atts['label'] : SFLT_Client::live_label();
 
-		$classes = trim( 'sflt sflt-now' . ( $data['show'] || $data['track'] ? ' is-live' : '' ) . ' ' . self::class_list( $atts['class'] ) );
+		$align   = in_array( $atts['align'], array( 'center', 'right' ), true ) ? ' sflt-align-' . $atts['align'] : '';
+		$classes = trim( 'sflt sflt-now' . $align . ( $data['show'] || $data['track'] ? ' is-live' : '' ) . ' ' . self::class_list( $atts['class'] ) );
 		$attrs   = array(
 			'sflt-refresh'  => (string) $refresh,
 			'sflt-endpoint' => rest_url( 'sflt/v1/now' ),

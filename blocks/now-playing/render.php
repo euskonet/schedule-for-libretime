@@ -17,6 +17,7 @@ echo SFLT_Renderer::render_now(
 		'show_player' => ! isset( $attributes['showPlayer'] ) || ! empty( $attributes['showPlayer'] ),
 		'refresh'     => $attributes['refresh'] ?? 60,
 		'label'       => $attributes['label'] ?? '',
+		'align'       => $attributes['justify'] ?? 'left',
 	),
 	get_block_wrapper_attributes()
 );
