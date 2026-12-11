@@ -4,7 +4,7 @@ Tags: radio, libretime, schedule, now playing, broadcast
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.1
+Stable tag: 1.6.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -117,6 +117,9 @@ Probably: LibreTime keeps Airtime's `week-info` and `live-info` APIs. Only Libre
 5. Block editor with live preview and options.
 
 == Changelog ==
+
+= 1.6.2 =
+* Pill player, more legible: with the default colours its background is adjusted when needed so text keeps a 4.5:1 contrast; the "Next" line is no longer faded; the play button is a ring in the text colour; and each line is cut with an ellipsis, so the pill keeps its shape on phones (the full text is in the tooltip).
 
 = 1.6.1 =
 * Timetable: in narrow columns the "On air" badge covered the time and pushed the show name out of view. In the timetable it is now a small pulsing dot (the show on air is already filled with the accent colour); the text remains for screen readers.

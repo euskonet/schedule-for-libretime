@@ -143,6 +143,17 @@
 				next.querySelector( '.sflt-now-next-name' ).textContent = data.next.name;
 			}
 		}
+
+		// Pill: long lines are cut with an ellipsis, so keep the full text in the tooltip.
+		var body = root.querySelector( '.sflt-now-body[title]' );
+		if ( body ) {
+			var main = root.querySelector( '.sflt-now-main' );
+			var title = main ? main.textContent.replace( /\s+/g, ' ' ).trim() : '';
+			if ( next && ! next.hidden ) {
+				title += '\n' + next.textContent.replace( /\s+/g, ' ' ).trim();
+			}
+			body.title = title;
+		}
 	}
 
 	function pollNow( root ) {

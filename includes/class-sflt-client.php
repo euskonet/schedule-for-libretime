@@ -383,6 +383,62 @@ class SFLT_Client {
 	}
 
 	/**
+	 * Relative luminance of a colour (WCAG).
+	 *
+	 * @param string $hex Colour.
+	 * @return float|null Null if it is not a hex colour.
+	 */
+	private static function luminance( $hex ) {
+		$hex = ltrim( (string) $hex, '#' );
+		if ( 3 === strlen( $hex ) ) {
+			$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+		}
+		if ( ! preg_match( '/^[0-9a-f]{6}$/i', $hex ) ) {
+			return null;
+		}
+		$lum = 0;
+		foreach ( array( 0.2126, 0.7152, 0.0722 ) as $i => $weight ) {
+			$c    = hexdec( substr( $hex, $i * 2, 2 ) ) / 255;
+			$c    = $c <= 0.03928 ? $c / 12.92 : pow( ( $c + 0.055 ) / 1.055, 2.4 );
+			$lum += $weight * $c;
+		}
+		return $lum;
+	}
+
+	/**
+	 * Background for text set on the accent (the "pill"): the accent itself when the text on it
+	 * reaches 4.5:1 (WCAG AA for body text), else the accent darkened (white text) or lightened
+	 * (dark text) just enough to get there.
+	 *
+	 * @return string Hex colour, or '' when there is no accent to work from.
+	 */
+	public static function text_safe_accent() {
+		$accent = self::accent();
+		$color  = $accent['color'] ? $accent['color'] : '#d6213f';
+		$text   = $accent['color'] ? $accent['text'] : '#fff';
+		$target = '#fff' === $text ? array( 0, 0, 0 ) : array( 255, 255, 255 );
+		$hex    = ltrim( $color, '#' );
+		if ( 3 === strlen( $hex ) ) {
+			$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+		}
+		$rgb = array( hexdec( substr( $hex, 0, 2 ) ), hexdec( substr( $hex, 2, 2 ) ), hexdec( substr( $hex, 4, 2 ) ) );
+		$fg  = '#fff' === $text ? 1.0 : (float) self::luminance( '#111111' );
+		for ( $mix = 0; $mix <= 0.6; $mix += 0.05 ) {
+			$c = array();
+			foreach ( $rgb as $i => $v ) {
+				$c[] = (int) round( $v + ( $target[ $i ] - $v ) * $mix );
+			}
+			$candidate = sprintf( '#%02x%02x%02x', $c[0], $c[1], $c[2] );
+			$bg        = (float) self::luminance( $candidate );
+			$ratio     = ( max( $fg, $bg ) + 0.05 ) / ( min( $fg, $bg ) + 0.05 );
+			if ( $ratio >= 4.5 ) {
+				return $candidate;
+			}
+		}
+		return $candidate;
+	}
+
+	/**
 	 * Note under the timetable: the setting, else "Times are shown in <city> time."
 	 *
 	 * @param bool $default_only Ignore the setting (for the settings placeholder).

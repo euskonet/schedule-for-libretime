@@ -221,33 +221,42 @@
 .editor-styles-wrapper .sflt-grid-week + .sflt-grid-week { display: none; }
 
 /* "Pill" design of the On air block: a compact capsule. Its background and text colours come
-   from the block's colour settings (or the shortcode's background/text), else the accent.
+   from the block's colour settings (or the shortcode's background/text), else the accent,
+   adjusted server-side (--sflt-pill-bg) so body text keeps a 4.5:1 contrast. Each line is cut
+   with an ellipsis so the capsule keeps its shape on phones; the full text is in the tooltip.
    Sizes are in em, so the block's font size scales the whole pill. */
 .sflt-now.is-pill {
 	display: flex; width: fit-content; max-width: 100%;
-	gap: .6em; padding: .3em 1.1em .3em .3em; border-radius: 999px;
+	gap: .65em; padding: .35em 1.2em .35em .35em; border-radius: 999px;
 	line-height: 1.3; font-size: 1em;
 }
-.sflt-now.is-pill:not(.has-background) { background: var(--sflt-accent); }
+.sflt-now.is-pill:not(.has-background) { background: var(--sflt-pill-bg, var(--sflt-accent)); }
 .sflt-now.is-pill:not(.has-text-color) { color: var(--sflt-accent-text); }
 .sflt-now.is-pill.sflt-align-center { margin-left: auto; margin-right: auto; }
 .sflt-now.is-pill.sflt-align-right { margin-left: auto; margin-right: 0; }
 .sflt-now.is-pill .sflt-now-image { width: 2.4em; height: 2.4em; border-radius: 50%; }
-.sflt-now.is-pill .sflt-now-body { min-width: 0; }
+.sflt-now.is-pill .sflt-now-body { min-width: 0; flex: 1 1 auto; }
+.sflt-now.is-pill .sflt-now-main,
+.sflt-now.is-pill .sflt-now-next {
+	display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 .sflt-now.is-pill .sflt-now-label {
-	padding: 0; margin-right: .5em; background: none; color: inherit; font-size: .72em; opacity: .9;
+	padding: 0; margin-right: .45em; background: none; color: inherit; font-size: .72em; letter-spacing: .05em;
 }
 .sflt-now.is-pill.is-live .sflt-now-label { background: none; }
+.sflt-now.is-pill .sflt-now-show { font-weight: 700; }
 .sflt-now.is-pill .sflt-now-show a { color: inherit; }
-.sflt-now.is-pill .sflt-now-track::before { color: inherit; opacity: .7; }
-.sflt-now.is-pill .sflt-now-next { color: inherit; opacity: .8; font-size: .8em; margin-top: 0; }
+.sflt-now.is-pill .sflt-now-track::before { color: inherit; }
+.sflt-now.is-pill .sflt-now-next { color: inherit; font-size: .82em; margin-top: .05em; }
+/* Play button: a ring in the text colour, so it contrasts exactly as much as the text does. */
 .sflt.sflt-now.is-pill .sflt-play,
 .sflt.sflt-now.is-pill .sflt-play:hover,
 .sflt.sflt-now.is-pill .sflt-play:focus,
 .sflt.sflt-now.is-pill .sflt-play:active {
-	width: 2.4em; height: 2.4em; color: inherit;
-	background: color-mix(in srgb, currentColor 22%, transparent);
+	width: 2.3em; height: 2.3em; color: inherit;
+	background: transparent; border: 2px solid currentColor;
 }
-.sflt-now.is-pill .sflt-play svg { width: 1.2em; height: 1.2em; }
+.sflt.sflt-now.is-pill .sflt-play:hover { filter: none; background: color-mix(in srgb, currentColor 16%, transparent); }
+.sflt-now.is-pill .sflt-play svg { width: 1.15em; height: 1.15em; }
 .sflt.sflt-now.is-pill .sflt-play:focus-visible { outline-color: currentColor; }
 .sflt.sflt-now.is-pill .sflt-play.is-error { box-shadow: 0 0 0 2px currentColor; }

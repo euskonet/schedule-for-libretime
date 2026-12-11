@@ -735,6 +735,9 @@ class SFLT_Renderer {
 		if ( $bg ) {
 			$colors .= ' has-background';
 			$style  .= 'background-color:' . $bg . ';';
+		} elseif ( $design ) {
+			// Default pill colours: the accent, adjusted if needed so its text stays readable.
+			$style .= '--sflt-pill-bg:' . SFLT_Client::text_safe_accent() . ';';
 		}
 		if ( $fg ) {
 			$colors .= ' has-text-color';
@@ -766,6 +769,7 @@ class SFLT_Renderer {
 		$img   = $show_image ? $data['image'] : '';
 		$html .= '<img class="sflt-now-image" src="' . esc_url( $img ) . '" alt="" width="64" height="64"' . ( $img ? '' : ' hidden' ) . '>';
 		$html .= '<div class="sflt-now-body">';
+		$html .= '<span class="sflt-now-main">';
 		$html .= '<span class="sflt-now-label">' . esc_html( $label ) . '</span> ';
 
 		$show_html = '';
@@ -783,6 +787,7 @@ class SFLT_Renderer {
 			$text  = $data['track'] ? $data['track']['text'] : '';
 			$html .= ' <span class="sflt-now-track"' . ( $text ? '' : ' hidden' ) . '>' . esc_html( $text ) . '</span>';
 		}
+		$html .= '</span>';
 		if ( $show_next ) {
 			$next  = $data['next'];
 			$html .= ' <span class="sflt-now-next"' . ( $next ? '' : ' hidden' ) . '>'
@@ -792,7 +797,34 @@ class SFLT_Renderer {
 				. '</span>';
 		}
 		$html .= '</div></div>';
+		if ( $design ) {
+			$html = preg_replace( '/<div class="sflt-now-body">/', '<div class="sflt-now-body" title="' . esc_attr( self::now_title( $label, $data, $show_track, $show_next ) ) . '">', $html, 1 );
+		}
 		return $html;
+	}
+
+	/**
+	 * Plain-text version of the On air block, for the pill's tooltip.
+	 *
+	 * @param string $label      Badge text.
+	 * @param array  $data       now_data().
+	 * @param bool   $show_track Include the track.
+	 * @param bool   $show_next  Include the next show.
+	 * @return string
+	 */
+	private static function now_title( $label, array $data, $show_track, $show_next ) {
+		$parts = array( $label );
+		if ( $data['show'] ) {
+			$parts[] = $data['show']['name'];
+		}
+		if ( $show_track && $data['track'] ) {
+			$parts[] = $data['track']['text'];
+		}
+		$title = implode( ' · ', $parts );
+		if ( $show_next && $data['next'] ) {
+			$title .= "\n" . __( 'Next:', 'schedule-for-libretime' ) . ' ' . $data['next']['time'] . ' ' . $data['next']['name'];
+		}
+		return $title;
 	}
 
 	/**
