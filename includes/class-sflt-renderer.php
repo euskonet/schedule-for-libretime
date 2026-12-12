@@ -59,6 +59,7 @@ class SFLT_Renderer {
 			'label'       => '',
 			'align'       => '',      // left | center | right.
 			'design'      => '',      // '' (standard) | pill.
+			'shape'       => 'rounded', // Pill: rounded (rounded corners) | capsule.
 			'background'  => '',      // Shortcode only: background colour (blocks use the colour panel).
 			'text'        => '',      // Shortcode only: text colour.
 			'class'       => '',
@@ -727,7 +728,7 @@ class SFLT_Renderer {
 		$label = '' !== trim( (string) $atts['label'] ) ? $atts['label'] : SFLT_Client::live_label();
 
 		$align  = in_array( $atts['align'], array( 'center', 'right' ), true ) ? ' sflt-align-' . $atts['align'] : '';
-		$design = 'pill' === $atts['design'] ? ' is-pill' : '';
+		$design = 'pill' === $atts['design'] ? ' is-pill' . ( 'capsule' === $atts['shape'] ? ' is-capsule' : '' ) : '';
 		$colors = '';
 		$style  = '';
 		$bg     = sanitize_hex_color( $atts['background'] );
@@ -736,8 +737,9 @@ class SFLT_Renderer {
 			$colors .= ' has-background';
 			$style  .= 'background-color:' . $bg . ';';
 		} elseif ( $design ) {
-			// Default pill colours: the accent, adjusted if needed so its text stays readable.
-			$style .= '--sflt-pill-bg:' . SFLT_Client::text_safe_accent() . ';';
+			// Default pill colours: the pill colour setting (or the accent), kept readable.
+			$pill   = SFLT_Client::pill_colors();
+			$style .= '--sflt-pill-bg:' . $pill['bg'] . ';--sflt-pill-text:' . $pill['text'] . ';';
 		}
 		if ( $fg ) {
 			$colors .= ' has-text-color';

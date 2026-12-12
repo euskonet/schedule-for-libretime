@@ -55,6 +55,16 @@
 							help: a.design === 'pill' ? __( 'Set the pill colours in the block’s Styles tab (background and text).', 'schedule-for-libretime' ) : '',
 							onChange: set( 'design' ),
 						} ),
+						a.design === 'pill' &&
+							el( c.SelectControl, {
+								label: __( 'Shape', 'schedule-for-libretime' ),
+								value: a.shape,
+								options: [
+									{ label: __( 'Rounded corners', 'schedule-for-libretime' ), value: 'rounded' },
+									{ label: __( 'Capsule', 'schedule-for-libretime' ), value: 'capsule' },
+								],
+								onChange: set( 'shape' ),
+							} ),
 						el( c.TextControl, {
 							label: __( 'Label', 'schedule-for-libretime' ),
 							help: __( 'Leave empty to use the text set in Settings → LibreTime Schedule.', 'schedule-for-libretime' ),

@@ -16,7 +16,8 @@
 		"refresh": { "type": "number", "default": 60 },
 		"label": { "type": "string", "default": "" },
 		"justify": { "type": "string", "default": "left", "enum": [ "left", "center", "right" ] },
-		"design": { "type": "string", "default": "standard", "enum": [ "standard", "pill" ] }
+		"design": { "type": "string", "default": "standard", "enum": [ "standard", "pill" ] },
+		"shape": { "type": "string", "default": "rounded", "enum": [ "rounded", "capsule" ] }
 	},
 	"supports": {
 		"html": false,

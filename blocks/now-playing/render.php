@@ -19,6 +19,7 @@ echo SFLT_Renderer::render_now(
 		'label'       => $attributes['label'] ?? '',
 		'align'       => $attributes['justify'] ?? 'left',
 		'design'      => $attributes['design'] ?? 'standard',
+		'shape'       => $attributes['shape'] ?? 'rounded',
 	),
 	get_block_wrapper_attributes()
 );

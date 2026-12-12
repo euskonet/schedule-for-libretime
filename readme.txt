@@ -4,7 +4,7 @@ Tags: radio, libretime, schedule, now playing, broadcast
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.2
+Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -75,7 +75,7 @@ If your LibreTime is not reachable from your web server, open "Advanced", choose
 
 * `show_track` (1), `show_next` (1), `show_image` (0), `show_player` (1)
 * `align`: `left` (default), `center` or `right`
-* `design`: empty (standard) or `pill`; with a pill, `background` and `text` set its colours (e.g. `#1d2327`)
+* `design`: empty (standard) or `pill`; with a pill, `shape` (`rounded` or `capsule`), and `background` and `text` set its colours (e.g. `#1d2327`)
 * `refresh`: seconds between updates, 0 = off (default 60, minimum 15)
 * `label`: replaces "On air"
 * `class`: extra CSS classes
@@ -117,6 +117,10 @@ Probably: LibreTime keeps Airtime's `week-info` and `live-info` APIs. Only Libre
 5. Block editor with live preview and options.
 
 == Changelog ==
+
+= 1.7.0 =
+* The pill player has its own colour setting, independent of the accent colour used by the rest of the plugin (text colour and contrast are handled automatically).
+* Pill shape: rounded corners (new default) or capsule, chosen on each block or with `shape` in the shortcode.
 
 = 1.6.2 =
 * Pill player, more legible: with the default colours its background is adjusted when needed so text keeps a 4.5:1 contrast; the "Next" line is no longer faded; the play button is a ring in the text colour; and each line is cut with an ellipsis, so the pill keeps its shape on phones (the full text is in the tooltip).

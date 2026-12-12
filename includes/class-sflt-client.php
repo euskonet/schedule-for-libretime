@@ -35,6 +35,7 @@ class SFLT_Client {
 			'live_label'    => '',     // Text of the "On air" badge. Empty = translated default.
 			'tz_note'       => '',     // Text under the timetable. Empty = default ("Times are shown in <city> time.").
 			'accent'        => '',
+			'pill_color'    => '',     // Background of the pill player. Empty = the accent colour.
 			'jsonld'        => 1,
 			'ics'           => 1,
 			'confirm_leave' => 1,      // Ask before leaving the page while the stream is playing.
@@ -406,23 +407,41 @@ class SFLT_Client {
 	}
 
 	/**
-	 * Background for text set on the accent (the "pill"): the accent itself when the text on it
-	 * reaches 4.5:1 (WCAG AA for body text), else the accent darkened (white text) or lightened
-	 * (dark text) just enough to get there.
+	 * Colours of the pill player: its own colour from the settings, else the accent (else the
+	 * plugin's red). The text is white or near-black, whichever suits, and the background is
+	 * darkened or lightened just enough for the text to reach 4.5:1 (WCAG AA for body text).
 	 *
-	 * @return string Hex colour, or '' when there is no accent to work from.
+	 * @return array { bg: string, text: string }
 	 */
-	public static function text_safe_accent() {
-		$accent = self::accent();
-		$color  = $accent['color'] ? $accent['color'] : '#d6213f';
-		$text   = $accent['color'] ? $accent['text'] : '#fff';
+	public static function pill_colors() {
+		$base = sanitize_hex_color( self::settings()['pill_color'] );
+		if ( ! $base ) {
+			$accent = self::accent();
+			$base   = $accent['color'] ? $accent['color'] : '#d6213f';
+		}
+		$text = self::readable_text( $base );
+		return array(
+			'bg'   => self::readable_background( $base, $text ),
+			'text' => $text,
+		);
+	}
+
+	/**
+	 * A background as close as possible to $color on which $text reaches 4.5:1.
+	 *
+	 * @param string $color Background colour.
+	 * @param string $text  '#fff' or '#111'.
+	 * @return string Hex colour.
+	 */
+	private static function readable_background( $color, $text ) {
 		$target = '#fff' === $text ? array( 0, 0, 0 ) : array( 255, 255, 255 );
 		$hex    = ltrim( $color, '#' );
 		if ( 3 === strlen( $hex ) ) {
 			$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
 		}
-		$rgb = array( hexdec( substr( $hex, 0, 2 ) ), hexdec( substr( $hex, 2, 2 ) ), hexdec( substr( $hex, 4, 2 ) ) );
-		$fg  = '#fff' === $text ? 1.0 : (float) self::luminance( '#111111' );
+		$rgb       = array( hexdec( substr( $hex, 0, 2 ) ), hexdec( substr( $hex, 2, 2 ) ), hexdec( substr( $hex, 4, 2 ) ) );
+		$fg        = '#fff' === $text ? 1.0 : (float) self::luminance( '#111111' );
+		$candidate = '#' . $hex;
 		for ( $mix = 0; $mix <= 0.6; $mix += 0.05 ) {
 			$c = array();
 			foreach ( $rgb as $i => $v ) {
@@ -430,9 +449,8 @@ class SFLT_Client {
 			}
 			$candidate = sprintf( '#%02x%02x%02x', $c[0], $c[1], $c[2] );
 			$bg        = (float) self::luminance( $candidate );
-			$ratio     = ( max( $fg, $bg ) + 0.05 ) / ( min( $fg, $bg ) + 0.05 );
-			if ( $ratio >= 4.5 ) {
-				return $candidate;
+			if ( ( max( $fg, $bg ) + 0.05 ) / ( min( $fg, $bg ) + 0.05 ) >= 4.5 ) {
+				break;
 			}
 		}
 		return $candidate;

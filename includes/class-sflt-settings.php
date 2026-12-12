@@ -125,6 +125,7 @@ class SFLT_Settings {
 		$out['live_label']    = sanitize_text_field( $in['live_label'] ?? '' );
 		$out['tz_note']       = sanitize_text_field( $in['tz_note'] ?? '' );
 		$out['accent']        = (string) sanitize_hex_color( $in['accent'] ?? '' );
+		$out['pill_color']    = (string) sanitize_hex_color( $in['pill_color'] ?? '' );
 		$out['jsonld']        = empty( $in['jsonld'] ) ? 0 : 1;
 		$out['ics']           = empty( $in['ics'] ) ? 0 : 1;
 		$out['confirm_leave'] = empty( $in['confirm_leave'] ) ? 0 : 1;
@@ -282,6 +283,13 @@ class SFLT_Settings {
 						</td>
 					</tr>
 					<tr>
+						<th scope="row"><label for="sflt-pill-color"><?php esc_html_e( 'Pill player colour', 'schedule-for-libretime' ); ?></label></th>
+						<td>
+							<input type="text" id="sflt-pill-color" class="sflt-color" name="<?php echo $field( 'pill_color' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" value="<?php echo esc_attr( $s['pill_color'] ); ?>">
+							<p class="description"><?php esc_html_e( 'Background of the On air block in its “Pill” design. Leave empty to use the accent colour. The text colour is picked automatically, and the shade adjusted if needed so it stays readable. A pill can also have its own colours in the block’s Styles tab.', 'schedule-for-libretime' ); ?></p>
+						</td>
+					</tr>
+					<tr>
 						<th scope="row"><?php esc_html_e( 'Extras', 'schedule-for-libretime' ); ?></th>
 						<td>
 							<label><input type="checkbox" name="<?php echo $field( 'jsonld' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" value="1" <?php checked( $s['jsonld'] ); ?>> <?php esc_html_e( 'Add schema.org data so search engines understand the schedule', 'schedule-for-libretime' ); ?></label><br>
@@ -348,7 +356,7 @@ class SFLT_Settings {
 			<p><?php esc_html_e( 'In the block editor, add the “LibreTime Schedule” or “LibreTime On Air” blocks (they also work in widget areas). Anywhere else, use the shortcodes:', 'schedule-for-libretime' ); ?></p>
 			<p><code>[libretime_schedule]</code> <code>[libretime_schedule layout="upcoming" limit="5"]</code> <code>[libretime_schedule layout="week" days="7" show_description="1"]</code> <code>[libretime_schedule layout="grid"]</code> <code>[libretime_now]</code></p>
 			<p><?php esc_html_e( 'Schedule attributes:', 'schedule-for-libretime' ); ?> <code>layout</code> (list, week, upcoming, grid), <code>days</code> (1–14), <code>limit</code>, <code>title</code>, <code>show_end</code>, <code>show_description</code>, <code>show_images</code>, <code>show_empty</code>, <code>link</code>, <code>hide_past</code>, <code>heading</code>, <code>class</code>; <?php esc_html_e( 'for the grid also', 'schedule-for-libretime' ); ?> <code>weeks</code> (1, 2), <code>day_start</code> (auto, 0–23), <code>timezone_note</code>.<br>
-			<?php esc_html_e( 'On air attributes:', 'schedule-for-libretime' ); ?> <code>show_track</code>, <code>show_next</code>, <code>show_image</code>, <code>show_player</code>, <code>align</code> (left, center, right), <code>design</code> (pill), <code>background</code>, <code>text</code>, <code>refresh</code> (<?php esc_html_e( 'seconds, 0 = off', 'schedule-for-libretime' ); ?>), <code>label</code>, <code>class</code>.</p>
+			<?php esc_html_e( 'On air attributes:', 'schedule-for-libretime' ); ?> <code>show_track</code>, <code>show_next</code>, <code>show_image</code>, <code>show_player</code>, <code>align</code> (left, center, right), <code>design</code> (pill), <code>shape</code> (rounded, capsule), <code>background</code>, <code>text</code>, <code>refresh</code> (<?php esc_html_e( 'seconds, 0 = off', 'schedule-for-libretime' ); ?>), <code>label</code>, <code>class</code>.</p>
 			<?php if ( $s['ics'] ) : ?>
 				<p><?php esc_html_e( 'iCalendar feed:', 'schedule-for-libretime' ); ?> <a href="<?php echo esc_url( rest_url( 'sflt/v1/schedule.ics' ) ); ?>"><code><?php echo esc_html( rest_url( 'sflt/v1/schedule.ics' ) ); ?></code></a></p>
 			<?php endif; ?>
