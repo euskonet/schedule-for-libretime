@@ -6,7 +6,7 @@
 	"category": "widgets",
 	"icon": "microphone",
 	"description": "What's on air right now on your LibreTime station, and what's next.",
-	"keywords": [ "radio", "now playing", "on air", "libretime", "en directo" ],
+	"keywords": [ "radio", "now playing", "on air", "player", "libretime" ],
 	"textdomain": "schedule-for-libretime",
 	"attributes": {
 		"showTrack": { "type": "boolean", "default": true },

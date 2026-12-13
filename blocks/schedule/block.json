@@ -6,7 +6,7 @@
 	"category": "widgets",
 	"icon": "calendar-alt",
 	"description": "Your LibreTime station's upcoming programmes.",
-	"keywords": [ "radio", "schedule", "programme", "libretime", "parrilla" ],
+	"keywords": [ "radio", "schedule", "timetable", "programme", "libretime" ],
 	"textdomain": "schedule-for-libretime",
 	"attributes": {
 		"layout": { "type": "string", "default": "list", "enum": [ "list", "week", "upcoming", "grid" ] },

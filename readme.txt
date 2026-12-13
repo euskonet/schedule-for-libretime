@@ -4,7 +4,7 @@ Tags: radio, libretime, schedule, now playing, broadcast
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -117,6 +117,9 @@ Probably: LibreTime keeps Airtime's `week-info` and `live-info` APIs. Only Libre
 5. Block editor with live preview and options.
 
 == Changelog ==
+
+= 1.7.1 =
+* Translations: the plugin description on the Plugins screen and the blocks' search keywords are now translated (Spanish, Basque), and help texts point to the settings page by its translated menu name.
 
 = 1.7.0 =
 * The pill player has its own colour setting, independent of the accent colour used by the rest of the plugin (text colour and contrast are handled automatically).

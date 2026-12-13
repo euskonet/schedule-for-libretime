@@ -30,7 +30,7 @@ Basta con escribir la dirección del servidor LibreTime (por ejemplo `radio.exam
 
 1. Descarga el zip de la [última release](../../releases) (o clona el repositorio en `wp-content/plugins/schedule-for-libretime`).
 2. En WordPress: *Plugins → Añadir nuevo → Subir plugin*, y actívalo.
-3. Ve a *Ajustes → LibreTime Schedule*, escribe la dirección de tu LibreTime y guarda. Debajo verás todo lo que ha detectado.
+3. Ve a *Ajustes → Programación LibreTime* (*LibreTime Schedule* si tu WordPress está en inglés), escribe la dirección de tu LibreTime y guarda. Debajo verás todo lo que ha detectado.
 4. Desmarca los programas de relleno que no quieras mostrar, o añade un patrón como `Musica*`.
 5. Si tu web usa https y LibreTime anuncia un stream `http://` (lo típico con Icecast en el puerto 8000), indica una dirección `https://` del mismo stream en «Stream del botón de play»; si no, los navegadores lo bloquean.
 6. Añade los bloques o los shortcodes donde quieras.
