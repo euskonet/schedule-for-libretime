@@ -15,3 +15,15 @@ jobs:
         with:
           exclude-directories: '.github,.wordpress-org'
           exclude-files: '.gitignore,.gitattributes,.distignore,.phpcs.xml.dist,README.md'
+
+  # Every translatable string must be translated in each bundled language (and compiled), or
+  # this workflow fails, and the Release workflow (which only runs after it succeeds) does not
+  # publish anything.
+  translations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install gettext and polib
+        run: sudo apt-get update && sudo apt-get install -y gettext python3-polib
+      - name: Check translations
+        run: python3 .github/scripts/check-translations.py

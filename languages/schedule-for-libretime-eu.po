@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Schedule for LibreTime 1.7.2\n"
+"Project-Id-Version: Schedule for LibreTime 1.7.3\n"
 "Language: eu\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -558,6 +558,10 @@ msgstr "saio-sareta"
 msgctxt "block keyword"
 msgid "programme"
 msgstr "ordutegia"
+
+msgctxt "block keyword"
+msgid "libretime"
+msgstr "libretime"
 
 msgctxt "block keyword"
 msgid "now playing"
