@@ -3,7 +3,7 @@
  * Plugin Name:       Schedule for LibreTime
  * Plugin URI:        https://github.com/euskonet/schedule-for-libretime
  * Description:       Show your LibreTime station's programme schedule and what's on air right now, natively in your theme: shortcodes, blocks, iCal feed and schema.org data. No iframes.
- * Version:           1.7.1
+ * Version:           1.7.2
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            euskonet
@@ -21,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SFLT_VERSION', '1.7.1' );
+define( 'SFLT_VERSION', '1.7.2' );
 define( 'SFLT_FILE', __FILE__ );
 define( 'SFLT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SFLT_URL', plugin_dir_url( __FILE__ ) );
@@ -57,6 +57,37 @@ add_action(
 			wp_set_script_translations( $handle, 'schedule-for-libretime', SFLT_DIR . 'languages' );
 		}
 	}
+);
+
+/*
+ * Prefer the translations bundled with the plugin over the WordPress.org language pack when the
+ * plugin ships a file for the site's locale. The language pack is downloaded automatically and
+ * normally wins, but it can lag behind new versions (strings added since are then shown in
+ * English). Locales the plugin does not bundle keep using the language pack.
+ */
+add_filter(
+	'load_textdomain_mofile',
+	static function ( $mofile, $domain ) {
+		if ( 'schedule-for-libretime' !== $domain || 0 !== strpos( wp_normalize_path( $mofile ), wp_normalize_path( WP_LANG_DIR ) ) ) {
+			return $mofile;
+		}
+		$bundled = SFLT_DIR . 'languages/' . basename( $mofile );
+		return is_readable( $bundled ) ? $bundled : $mofile;
+	},
+	10,
+	2
+);
+add_filter(
+	'load_script_translation_file',
+	static function ( $file, $handle, $domain ) {
+		if ( 'schedule-for-libretime' !== $domain || ! $file || 0 !== strpos( wp_normalize_path( $file ), wp_normalize_path( WP_LANG_DIR ) ) ) {
+			return $file;
+		}
+		$bundled = SFLT_DIR . 'languages/' . basename( $file );
+		return is_readable( $bundled ) ? $bundled : $file;
+	},
+	10,
+	3
 );
 
 add_action( 'rest_api_init', array( 'SFLT_REST', 'register_routes' ) );

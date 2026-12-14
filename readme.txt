@@ -4,7 +4,7 @@ Tags: radio, libretime, schedule, now playing, broadcast
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.1
+Stable tag: 1.7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -117,6 +117,9 @@ Probably: LibreTime keeps Airtime's `week-info` and `live-info` APIs. Only Libre
 5. Block editor with live preview and options.
 
 == Changelog ==
+
+= 1.7.2 =
+* Translations: when the plugin bundles a complete translation for the site's language (Spanish, Basque), it is now used instead of the WordPress.org language pack, which can lag behind new versions and left recent settings in English. Other languages keep using the language pack.
 
 = 1.7.1 =
 * Translations: the plugin description on the Plugins screen and the blocks' search keywords are now translated (Spanish, Basque), and help texts point to the settings page by its translated menu name.
